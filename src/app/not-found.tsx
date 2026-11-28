@@ -1,11 +1,26 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/shared/section";
 import { SiteFrame } from "@/components/layout/site-frame";
+import { NotFoundV2 } from "@/components/site-v2/pages/not-found-v2";
+import { getCatalog } from "@/lib/catalog/server";
+import { IS_STAGING } from "@/lib/app-env";
+import { getSiteV2Areas } from "@/lib/site-v2/server";
 
 // Fica na raiz para pegar qualquer endereço inexistente; como o layout raiz não
 // tem cabeçalho nem rodapé, usa a mesma moldura do site público.
-export default function NotFound() {
+// Layout novo quando a área "home" está ligada (a 404 acompanha a cara do site).
+export default async function NotFound() {
+  const areas = getSiteV2Areas();
+  if (areas.includes("home")) {
+    const { pricing } = await getCatalog();
+    return (
+      <SiteFrame v2Areas={areas} isStaging={IS_STAGING} forceV2>
+        <NotFoundV2 first={pricing.baseBRL} extra={pricing.extraStoreBRL} />
+      </SiteFrame>
+    );
+  }
+
   return (
     <SiteFrame>
       <Section background="white" className="text-center">

@@ -1070,24 +1070,39 @@ export interface AdminSuggestion {
   storeName: string;
   storeAddress: string;
   comment?: string;
+  /** Campos da 0027 (indicações antigas não têm). */
+  storeLink?: string;
+  suggesterName?: string;
+  suggesterEmail?: string;
   contacted: boolean;
   createdAt: string;
 }
 
 export async function fetchSuggestions(): Promise<AdminSuggestion[]> {
+  // "*" funciona antes e depois da 0027 (as colunas novas só aparecem quando existem).
   const { data, error } = await createBrowserClient()
     .from("store_suggestions")
-    .select("id, store_name, store_address, comment, contacted, created_at")
+    .select("*")
     .order("created_at", { ascending: false });
   if (error) throw friendlyAdminError(error);
-  return (data ?? []).map((r) => ({
-    id: r.id,
-    storeName: r.store_name,
-    storeAddress: r.store_address,
-    comment: r.comment ?? undefined,
-    contacted: r.contacted,
-    createdAt: r.created_at,
-  }));
+  return (data ?? []).map((row) => {
+    const r = row as typeof row & {
+      store_link?: string | null;
+      suggester_name?: string | null;
+      suggester_email?: string | null;
+    };
+    return {
+      id: r.id,
+      storeName: r.store_name,
+      storeAddress: r.store_address,
+      comment: r.comment ?? undefined,
+      storeLink: r.store_link ?? undefined,
+      suggesterName: r.suggester_name ?? undefined,
+      suggesterEmail: r.suggester_email ?? undefined,
+      contacted: r.contacted,
+      createdAt: r.created_at,
+    };
+  });
 }
 
 export async function setSuggestionContacted(

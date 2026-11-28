@@ -205,6 +205,9 @@ function SuggestionsTab() {
                 <div>
                   <p className="font-medium text-slate-900">{s.storeName}</p>
                   <p className="text-sm text-slate-500">{s.storeAddress}</p>
+                  {s.storeLink && (
+                    <p className="text-sm text-slate-500">Instagram/site: {s.storeLink}</p>
+                  )}
                 </div>
                 <Button
                   size="sm"
@@ -216,6 +219,19 @@ function SuggestionsTab() {
                 </Button>
               </div>
               {s.comment && <p className="mt-2 text-sm text-slate-700">“{s.comment}”</p>}
+              {(s.suggesterName || s.suggesterEmail) && (
+                <p className="mt-2 text-sm text-slate-600">
+                  Indicada por {s.suggesterName ?? "—"}
+                  {s.suggesterEmail && (
+                    <>
+                      {" · "}
+                      <a href={`mailto:${s.suggesterEmail}`} className="text-brand-700 underline">
+                        {s.suggesterEmail}
+                      </a>
+                    </>
+                  )}
+                </p>
+              )}
               <p className="mt-2 text-xs text-slate-400">
                 {new Date(s.createdAt).toLocaleString("pt-BR")}
               </p>

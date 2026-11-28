@@ -18,6 +18,8 @@ import { Button } from "@/components/ui/button";
 import { OurStorySection } from "@/components/sections/our-story-section";
 import { StoreLogosSection } from "@/components/sections/store-logos-section";
 import { getCatalog } from "@/lib/catalog/server";
+import { SobreV2 } from "@/components/site-v2/pages/sobre-v2";
+import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
   title: "Sobre",
@@ -75,7 +77,12 @@ const differentiators = [
 ];
 
 export default async function SobrePage() {
-  const { stores, storeLogos } = await getCatalog();
+  const catalog = await getCatalog();
+  // Layout novo só quando a área "sobre" está ligada em SITE_V2_AREAS.
+  if (isSiteV2Enabled("sobre")) {
+    return <SobreV2 storeCount={catalog.coletaPartners.length} pickupCount={catalog.pickupPartners.length} />;
+  }
+  const { stores, storeLogos } = catalog;
 
   return (
     <>

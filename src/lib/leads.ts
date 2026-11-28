@@ -50,6 +50,11 @@ export interface StoreSuggestionInput {
   storeName: string;
   storeAddress: string;
   comment?: string;
+  /** Instagram ou site da loja (0027). NÃO confundir com `website`, a armadilha. */
+  storeLink?: string;
+  /** Quem indicou (0027). */
+  suggesterName?: string;
+  suggesterEmail?: string;
   /** Campo armadilha: deve ficar sempre vazio para uma pessoa de verdade. */
   website?: string;
 }

@@ -5,6 +5,10 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/shared/container";
 import { InteractiveGridBackground } from "@/components/shared/interactive-grid-background";
 import { BentoShowcase } from "@/components/sections/bento-showcase";
+import { SegurancaV2 } from "@/components/site-v2/pages/seguranca-v2";
+import { getCatalog } from "@/lib/catalog/server";
+import { typicalGuardDays } from "@/lib/site-v2/home-data";
+import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
   title: "Segurança",
@@ -37,7 +41,7 @@ const pillars = [
   },
 ];
 
-export default function SegurancaPage() {
+function SegurancaAtual() {
   return (
     <section className="relative flex flex-1 flex-col justify-center overflow-hidden bg-slate-50 py-12 md:py-16">
       <InteractiveGridBackground />
@@ -76,4 +80,13 @@ export default function SegurancaPage() {
       </Container>
     </section>
   );
+}
+
+export default async function SegurancaPage() {
+  // Layout novo só quando a área "seguranca" está ligada em SITE_V2_AREAS.
+  if (isSiteV2Enabled("seguranca")) {
+    const catalog = await getCatalog();
+    return <SegurancaV2 pricing={catalog.pricing} guardDays={typicalGuardDays(catalog)} />;
+  }
+  return <SegurancaAtual />;
 }

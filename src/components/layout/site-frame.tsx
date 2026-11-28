@@ -13,15 +13,18 @@ export function SiteFrame({
   children,
   v2Areas = [],
   isStaging = false,
+  forceV2 = false,
 }: {
   children: React.ReactNode;
   v2Areas?: SiteV2Area[];
   isStaging?: boolean;
+  forceV2?: boolean;
 }) {
   return (
     <FrameSwitch
       areas={v2Areas}
       isStaging={isStaging}
+      forceV2={forceV2}
       current={{ header: <Header />, footer: <Footer /> }}
       next={{ header: <V2Header />, footer: <V2Footer /> }}
     >

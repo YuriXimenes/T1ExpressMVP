@@ -5,6 +5,10 @@ import { Container } from "@/components/shared/container";
 import { InteractiveGridBackground } from "@/components/shared/interactive-grid-background";
 import { BentoShowcase } from "@/components/sections/bento-showcase";
 import { PartnerInterestDialog } from "@/components/sections/partner-interest-dialog";
+import { ParaLojasV2 } from "@/components/site-v2/pages/para-lojas-v2";
+import { getCatalog } from "@/lib/catalog/server";
+import { typicalGuardDays } from "@/lib/site-v2/home-data";
+import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
   title: "Para lojas",
@@ -37,7 +41,7 @@ const benefits = [
   },
 ];
 
-export default function ParaLojasPage() {
+function ParaLojasAtual() {
   return (
     <section className="relative flex flex-1 flex-col justify-center overflow-hidden bg-slate-50 py-12 md:py-16">
       <InteractiveGridBackground />
@@ -85,4 +89,19 @@ export default function ParaLojasPage() {
       </Container>
     </section>
   );
+}
+
+export default async function ParaLojasPage() {
+  // Layout novo só quando a área "para-lojas" está ligada em SITE_V2_AREAS.
+  if (isSiteV2Enabled("para-lojas")) {
+    const catalog = await getCatalog();
+    return (
+      <ParaLojasV2
+        stores={catalog.coletaPartners}
+        pickupIds={new Set(catalog.pickupPartners.map((p) => p.id))}
+        guardDays={typicalGuardDays(catalog)}
+      />
+    );
+  }
+  return <ParaLojasAtual />;
 }

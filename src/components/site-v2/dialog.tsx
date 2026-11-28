@@ -31,6 +31,7 @@ export function V2DialogContent({
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[rgba(15,23,42,.42)] backdrop-blur-[4px] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0" />
       <DialogPrimitive.Content
+        {...(description ? {} : { "aria-describedby": undefined })}
         className={cn(
           "site-v2",
           anton.variable,
@@ -45,10 +46,8 @@ export function V2DialogContent({
             <DialogPrimitive.Title className="font-t1-display text-2xl leading-[1.08] font-normal uppercase">
               {title}
             </DialogPrimitive.Title>
-            {description ? (
+            {description && (
               <DialogPrimitive.Description className="mt-1 text-sm text-t1-muted">{description}</DialogPrimitive.Description>
-            ) : (
-              <DialogPrimitive.Description className="sr-only">{title}</DialogPrimitive.Description>
             )}
           </div>
           <DialogPrimitive.Close

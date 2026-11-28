@@ -7,6 +7,7 @@ import type { PickupPartner } from "@/lib/types/pickup-partner";
 import { DEFAULT_PRICING, type Pricing } from "@/lib/pricing";
 import { FALLBACK_STORE_LOGO, isValidStoreLogo } from "@/lib/store-logo";
 import type { Catalog } from "./types";
+import { pickupExtras } from "./pickup-extras";
 
 const REVALIDATE_SECONDS = 300;
 /** Tag usada por POST /api/admin/revalidate-catalog para forçar a atualização. */
@@ -29,6 +30,9 @@ interface StoreRow {
   pickup_sort_order: number | null;
   /** 0020: loja aprovada pelo KYC nasce oculta até o admin publicar. */
   published?: boolean | null;
+  /** 0018: horário por dia ("0".."6") e prazo de guarda do ponto. */
+  pickup_hours?: Record<string, unknown> | null;
+  guard_days?: number | null;
 }
 
 interface RouteRow {
@@ -135,7 +139,7 @@ export async function loadCatalogFromSupabase(): Promise<Catalog> {
       supabase
         .from("stores")
         .select(
-          "id, code, name, address, neighborhood, city, state, lat, lng, logo_path, logo_on_dark, is_pickup_point, pickup_sort_order, published",
+          "id, code, name, address, neighborhood, city, state, lat, lng, logo_path, logo_on_dark, is_pickup_point, pickup_sort_order, published, pickup_hours, guard_days",
         )
         .order("code"),
       supabase
@@ -195,6 +199,7 @@ export async function loadCatalogFromSupabase(): Promise<Catalog> {
     ...(s.lat !== null && s.lng !== null
       ? { coordinates: { lat: Number(s.lat), lng: Number(s.lng) } }
       : {}),
+    ...pickupExtras(s),
   });
 
   const coletaPartners = storeRows.map(toPartner);

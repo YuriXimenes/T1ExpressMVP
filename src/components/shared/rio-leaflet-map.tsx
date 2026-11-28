@@ -73,10 +73,13 @@ export function RioLeafletMap({
   partners,
   selectedId,
   onSelect,
+  fill = false,
 }: {
   partners: PickupPartner[];
   selectedId: string | null;
   onSelect: (id: string) => void;
+  /** Ocupa toda a caixa de quem chama (layout novo); padrão: 420px de altura. */
+  fill?: boolean;
 }) {
   // Loja sem coordenadas continua na lista ao lado, só não ganha pino.
   const mappable = partners.filter(
@@ -85,12 +88,12 @@ export function RioLeafletMap({
   const selected = mappable.find((partner) => partner.id === selectedId);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-100">
+    <div className={fill ? "absolute inset-0" : "overflow-hidden rounded-2xl border border-slate-100"}>
       <MapContainer
         center={RIO_CENTER}
         zoom={10}
         scrollWheelZoom={false}
-        className="h-[420px] w-full"
+        className={fill ? "h-full w-full" : "h-[420px] w-full"}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, tiles by Humanitarian OSM Team'

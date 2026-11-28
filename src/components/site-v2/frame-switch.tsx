@@ -13,18 +13,21 @@ import { anton } from "@/components/site-v2/fonts";
 export function FrameSwitch({
   areas,
   isStaging,
+  forceV2 = false,
   current,
   next,
   children,
 }: {
   areas: SiteV2Area[];
   isStaging: boolean;
+  /** Usa a moldura nova em qualquer endereço (página 404 com o layout novo ligado). */
+  forceV2?: boolean;
   current: { header: React.ReactNode; footer: React.ReactNode };
   next: { header: React.ReactNode; footer: React.ReactNode };
   children: React.ReactNode;
 }) {
   const pathname = usePathname() || "/";
-  const v2 = usesSiteV2(pathname, areas, isStaging);
+  const v2 = forceV2 || usesSiteV2(pathname, areas, isStaging);
 
   const skip = (
     <a href="#main-content" className="skip-link">

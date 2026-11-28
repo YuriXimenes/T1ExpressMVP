@@ -19,6 +19,13 @@ export interface PickupPartner {
    * no mapa.
    */
   coordinates?: GeoCoordinates;
+  /**
+   * Horário de retirada por dia da semana ("0" = domingo … "6" = sábado), como o
+   * admin cadastra em Pontos. Dia sem chave = fechado. Ausente = não informado.
+   */
+  pickupHours?: Record<string, string>;
+  /** Dias que o ponto guarda o pacote depois que ele chega (padrão do banco: 7). */
+  guardDays?: number;
 }
 
 export type MappablePickupPartner = PickupPartner & { coordinates: GeoCoordinates };
