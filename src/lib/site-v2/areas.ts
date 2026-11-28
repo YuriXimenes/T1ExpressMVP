@@ -59,7 +59,8 @@ export function areaForPath(pathname: string): SiteV2Area | null {
     case "pagamento":
       return "pedido";
     case "pedidos":
-      return "pos-pedido";
+      // A confirmação do pagamento faz parte do fluxo do pedido (Fase 4).
+      return p.endsWith("/confirmado") ? "pedido" : "pos-pedido";
     default:
       // /retirada (tela da loja pelo QR), /parceiro, /convite e qualquer outra: layout atual.
       return null;

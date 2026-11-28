@@ -27,10 +27,12 @@ function NoticeScreen({
   title,
   description,
   showCheck,
+  Heading = "h1",
 }: {
   title: string;
   description: string;
   showCheck?: boolean;
+  Heading?: "h1" | "h2";
 }) {
   return (
     <div className="mx-auto max-w-md text-center">
@@ -39,7 +41,7 @@ function NoticeScreen({
           <Check className="text-brand-600 h-6 w-6" aria-hidden="true" />
         </span>
       )}
-      <h1 className="mt-4 text-2xl font-bold text-slate-900">{title}</h1>
+      <Heading className="mt-4 text-2xl font-bold text-slate-900">{title}</Heading>
       <p className="mt-2 text-slate-600">{description}</p>
       <Button size="lg" className="mt-6" asChild>
         <Link href="/conta">Ir para Minha conta</Link>
@@ -51,9 +53,15 @@ function NoticeScreen({
 export function PagamentoView({
   orderId,
   extraChargeId,
+  successHref,
+  headingAs: Heading = "h1",
 }: {
   orderId: string | null;
   extraChargeId: string | null;
+  /** Para onde ir depois de pagar o pedido (layout novo: Pedido confirmado). Padrão: Minha conta. */
+  successHref?: (orderId: string) => string;
+  /** h2 quando a página já tem o título principal (layout novo). */
+  headingAs?: "h1" | "h2";
 }) {
   const router = useRouter();
   const { isLoggedIn, isReady } = useAuth();
@@ -77,10 +85,14 @@ export function PagamentoView({
 
   useEffect(() => {
     if (!succeeded) return;
-    const target = extraChargeId ? `/pedidos/${orderId}` : "/conta";
+    const target = extraChargeId
+      ? `/pedidos/${orderId}`
+      : orderId && successHref
+        ? successHref(orderId)
+        : "/conta";
     const timeout = setTimeout(() => router.push(target), 1500);
     return () => clearTimeout(timeout);
-  }, [succeeded, extraChargeId, orderId, router]);
+  }, [succeeded, extraChargeId, orderId, router, successHref]);
 
   if (!isLoggedIn) return null;
 
@@ -92,11 +104,15 @@ export function PagamentoView({
         <span className="bg-brand-50 mx-auto flex h-12 w-12 items-center justify-center rounded-full">
           <Check className="text-brand-600 h-6 w-6" aria-hidden="true" />
         </span>
-        <h1 className="mt-4 text-2xl font-bold text-slate-900">Pagamento aprovado!</h1>
+        <Heading className="mt-4 text-2xl font-bold text-slate-900">
+          Pagamento aprovado!
+        </Heading>
         <p className="mt-2 text-slate-600">
           {extraChargeId
             ? "Redirecionando para o pedido..."
-            : "Redirecionando para Minha conta..."}
+            : successHref
+              ? "Abrindo a confirmação do pedido..."
+              : "Redirecionando para Minha conta..."}
         </p>
       </div>
     );
@@ -109,9 +125,9 @@ export function PagamentoView({
   if (!order && status === "error") {
     return (
       <div className="mx-auto max-w-md text-center">
-        <h1 className="text-2xl font-bold text-slate-900">
+        <Heading className="text-2xl font-bold text-slate-900">
           Não foi possível carregar o pedido
-        </h1>
+        </Heading>
         <p className="mt-2 text-slate-600">{error}</p>
         <Button size="lg" className="mt-6" onClick={() => void refresh()}>
           Tentar de novo
@@ -123,6 +139,7 @@ export function PagamentoView({
   if (!order) {
     return (
       <NoticeScreen
+        Heading={Heading}
         title="Pedido não encontrado"
         description="Não encontramos esse pedido. Ele pode já ter sido pago ou o link está incorreto."
       />
@@ -133,6 +150,7 @@ export function PagamentoView({
     if (!charge || charge.status !== "pending-payment") {
       return (
         <NoticeScreen
+          Heading={Heading}
           title="Cobrança não encontrada"
           description="Essa cobrança já foi paga ou o link está incorreto."
           showCheck={!!charge}
@@ -160,7 +178,7 @@ export function PagamentoView({
 
     return (
       <div className="mx-auto max-w-md">
-        <h1 className="text-2xl font-bold text-slate-900">Pagamento</h1>
+        <Heading className="text-2xl font-bold text-slate-900">Pagamento</Heading>
         <p className="mt-1 text-slate-600">
           Cobrança pela{newStores.length > 1 ? "s" : ""} nova
           {newStores.length > 1 ? "s" : ""} loja{newStores.length > 1 ? "s" : ""} de
@@ -208,6 +226,7 @@ export function PagamentoView({
   if (order.status !== "pending-payment") {
     return (
       <NoticeScreen
+        Heading={Heading}
         title="Esse pedido já foi pago"
         description="Acompanhe o andamento em Minha conta."
         showCheck
@@ -237,9 +256,11 @@ export function PagamentoView({
 
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="text-2xl font-bold text-slate-900">Pagamento</h1>
+      <Heading className="text-2xl font-bold text-slate-900">Pagamento</Heading>
       <p className="mt-1 text-slate-600">
-        Falta só o pagamento do frete pra confirmar seu pedido.
+        {order.amountDueBRL > 0
+          ? "Falta só o pagamento do frete pra confirmar seu pedido."
+          : "Nada a pagar: cupom e crédito cobrem o total. Confirme abaixo para liberar a coleta."}
       </p>
 
       <Card className="mt-6 gap-3 p-6">
