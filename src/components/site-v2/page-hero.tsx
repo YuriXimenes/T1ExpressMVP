@@ -34,7 +34,14 @@ export function PageHero({
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-[radial-gradient(70%_80%_at_50%_35%,rgba(255,255,255,.55)_0%,transparent_65%),linear-gradient(180deg,transparent_55%,rgba(246,248,252,.92))]"
         />
-        <div className={cn("relative max-w-[980px] px-[18px] text-center", small ? "pt-8 pb-12" : "pt-10 pb-[70px]")}>
+        <div
+          className={cn(
+            "relative max-w-[980px] px-[18px] text-center",
+            small ? "pt-8" : "pt-10",
+            // com conteúdo subindo sobre o herói, sobra espaço para o texto não ficar coberto
+            children ? (small ? "pb-[88px]" : "pb-[110px]") : small ? "pb-12" : "pb-[70px]",
+          )}
+        >
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           <h1
             className={cn(

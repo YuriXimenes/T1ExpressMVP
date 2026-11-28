@@ -7,7 +7,14 @@ import { safeNext } from "@/lib/safe-next";
 import { LoginAccessPanel } from "@/components/illustrations/login-access-panel";
 import { LoginForm } from "@/components/sections/login-form";
 
-export function LoginView({ next }: { next?: string }) {
+export function LoginView({
+  next,
+  headingAs: Heading = "h1",
+}: {
+  next?: string;
+  /** h2 quando a página já tem o título principal (layout novo). */
+  headingAs?: "h1" | "h2";
+}) {
   const router = useRouter();
   const { isLoggedIn, isReady } = useAuth();
 
@@ -22,7 +29,7 @@ export function LoginView({ next }: { next?: string }) {
       <LoginAccessPanel className="hidden w-[38%] md:flex" />
 
       <div className="flex w-full flex-col justify-center p-6 sm:p-8 md:w-[62%]">
-        <h1 className="text-2xl font-bold text-slate-900">Entrar</h1>
+        <Heading className="text-2xl font-bold text-slate-900">Entrar</Heading>
         <p className="mt-1 text-sm text-slate-600">
           Acesse sua conta de loja parceira ou cliente T1 Express.
         </p>
