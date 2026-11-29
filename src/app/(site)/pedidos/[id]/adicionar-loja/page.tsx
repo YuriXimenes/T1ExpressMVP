@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { AdicionarLojaV2 } from "@/components/site-v2/pos-pedido/adicionar-loja-v2";
+import { AdicionarLojaHy } from "@/components/site-v2/hy/adicionar-loja";
 import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!isSiteV2Enabled("pos-pedido")) redirect(`/pedidos/${id}`);
-  return <AdicionarLojaV2 orderId={id} />;
+  return <AdicionarLojaHy orderId={id} />;
 }

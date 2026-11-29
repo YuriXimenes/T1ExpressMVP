@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { AjudaV2 } from "@/components/site-v2/pos-pedido/ajuda-v2";
+import { Suspense } from "react";
+import { AjudaHy } from "@/components/site-v2/hy/ajuda";
 import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
@@ -17,7 +18,11 @@ export default async function Page({
   searchParams: Promise<{ assunto?: string }>;
 }) {
   const { id } = await params;
-  const { assunto } = await searchParams;
+  await searchParams;
   if (!isSiteV2Enabled("pos-pedido")) redirect(`/pedidos/${id}`);
-  return <AjudaV2 orderId={id} assunto={assunto} />;
+  return (
+    <Suspense>
+      <AjudaHy orderId={id} />
+    </Suspense>
+  );
 }
