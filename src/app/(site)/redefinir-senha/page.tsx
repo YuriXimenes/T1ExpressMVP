@@ -8,6 +8,7 @@ import { ResetPasswordForm } from "@/components/sections/reset-password-form";
 
 export const metadata: Metadata = {
   title: "Redefinir senha",
+  robots: { index: false, follow: false },
 };
 
 export default function ResetPasswordPage() {

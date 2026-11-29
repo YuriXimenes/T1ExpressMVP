@@ -15,7 +15,8 @@ Este arquivo é atualizado ao fim de cada fase.
 | F3 | Entrar, Criar conta, Esqueci/Redefinir senha, Minha conta, Pesquisa | `acesso`, `conta` | — | ✅ |
 | F4 | Simular, Montar, Resumo, Pagamento, Pedido confirmado | `pedido` | 0028 | ✅ |
 | F5 | Detalhe do pedido, código de retirada, Precisa de ajuda?, Adicionar loja, cancelar | `pos-pedido` | 0029 | ✅ |
-| F6 | Acabamento (SEO, páginas legais, acessibilidade) e limpeza | — | — | — |
+| F6 | "Quem já usa" na Home, Privacidade, Termos, aviso de cookies, SEO (títulos, descrições, imagem de compartilhamento, sitemap) e acessibilidade | `legal` (Privacidade, Termos, aviso de cookies) | — | ✅ |
+| F6b | Limpeza do código antigo | — | — | depois de 4 semanas em produção |
 
 ---
 
@@ -60,8 +61,10 @@ Ao chegar em produção, o código novo **não muda nada sozinho**: sem a chave 
 
 - [ ] Criar a variável **`SITE_V2_AREAS`** no ambiente **Production**.
   - Por partes (recomendado): `home,pontos,para-lojas,seguranca,sobre` → observar → acrescentar `acesso,conta` → observar → acrescentar `pedido` → observar → acrescentar `pos-pedido`.
+  - `legal` **só depois da revisão dos textos** de Privacidade e Termos (ver seção 8). Sem ela, `/privacidade` e `/termos` dão 404 e o aviso de cookies não aparece.
   - De uma vez: `todas`.
 - [ ] **Redeploy** depois de cada mudança da variável (ela é lida na hora do build).
+- [ ] (Opcional) Se houver domínio próprio, criar `NEXT_PUBLIC_SITE_URL=https://seu-dominio` em Production. Sem ela, links de compartilhamento, sitemap e canonical usam `t1-express-mvp.vercel.app`.
 - [ ] Já existem e **não mexer**: `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Production = banco de produção) e `NEXT_PUBLIC_APP_ENV=production`.
 
 ---
@@ -81,6 +84,10 @@ Ao chegar em produção, o código novo **não muda nada sozinho**: sem a chave 
 - [ ] O QR da etiqueta continua abrindo `/retirada/[token]` (tela da loja), que não mudou.
 - [ ] Admin › Plataforma › Indicadores: a simulação aparece com as etapas "continuou", "página do pedido" e "pedido".
 - [ ] Celular: Home, Simular e Minha conta sem rolagem lateral.
+- [ ] Home: seção "Quem já usa" com os logos e os números certos.
+- [ ] Compartilhar o link da Home no WhatsApp: aparece a imagem azul da T1 (pode levar alguns minutos por causa do cache do WhatsApp).
+- [ ] `/robots.txt` libera o site, bloqueia `/admin`, `/loja`, `/entregador` e aponta o sitemap; `/sitemap.xml` lista as páginas públicas.
+- [ ] Com `legal` ligada: `/privacidade`, `/termos`, links no rodapé e o aviso de cookies (some depois de "Entendi").
 - [ ] Sistema interno, área da loja e área do entregador continuam iguais.
 
 ---
@@ -102,7 +109,9 @@ Em geral não é preciso desfazer o banco: o site antigo funciona com as migraç
 
 - [ ] **Horário dos pontos de retirada:** preencher em admin › Pontos (sem isso, Pontos T1 e o Resumo mostram "Não informado").
 - [ ] **Redes sociais:** passar os perfis reais (hoje aparecem como "em breve").
-- [ ] **Privacidade, Termos e Cookies:** não existem nos dois sites. Escrever o texto real (F6).
+- [ ] **Privacidade e Termos (rascunho pronto no staging):** os textos foram escritos a partir das regras que o sistema aplica hoje (preços, seguro, guarda, cancelamento, dados coletados). **Antes de ligar `legal` em produção:** revisão jurídica e completar razão social, CNPJ e o encarregado de dados (DPO). Textos em `src/components/site-v2/pages/privacidade-content.tsx` e `termos-content.tsx`.
+- [ ] **Contato do rodapé:** o telefone `0800 123 4567` e o e-mail `contato@t1express.com.br` (também citados nas páginas legais) parecem provisórios. Confirmar ou trocar em `src/lib/constants.ts`.
+- [ ] **Depoimentos da Home:** hoje são ilustrativos (sem aviso, por decisão de 2026-11-29). Trocar pelos reais em `src/lib/site-v2/testimonials.ts` (os autorizados na Pesquisa aparecem em admin › Pesquisa).
 - [ ] **"Tipo por item" no montador** (do protótipo): ficou de fora. O montador continua com o tipo por pedido. Decidir se entra numa etapa própria.
 - [ ] **Pagamento "nada a pagar"** (crédito/cupom cobrem tudo): hoje só avisa; o cliente ainda confirma por Pix ou cartão.
 - [ ] **Newsletter do rodapé:** fora até haver uso real.

@@ -38,6 +38,8 @@ describe("areaForPath", () => {
     ["/pagamento", "pedido"],
     ["/pedidos/abc", "pos-pedido"],
     ["/pedido/resumo", "pedido"],
+    ["/privacidade", "legal"],
+    ["/termos", "legal"],
     ["/pedidos/abc/confirmado", "pedido"],
   ])("%s → %s", (path, area) => {
     expect(areaForPath(path)).toBe(area);

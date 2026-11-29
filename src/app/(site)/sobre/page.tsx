@@ -23,6 +23,8 @@ import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
   title: "Sobre",
+  description:
+    "Conheça a T1 Express, a logística feita para cartas colecionáveis: coleta nas lojas parceiras e retirada perto de você.",
 };
 
 const pillars = [

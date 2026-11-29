@@ -5,6 +5,7 @@ import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
   title: "Precisa de ajuda?",
+  robots: { index: false, follow: false },
 };
 
 // Só existe no layout novo (área "pos-pedido"); no atual, tudo fica no detalhe do pedido.

@@ -14,6 +14,8 @@ import {
 
 export const metadata: Metadata = {
   title: "Simular frete",
+  description:
+    "Simule o frete das suas compras de TCG: escolha as lojas e o ponto de retirada e compare com outras opções de entrega.",
 };
 
 export default async function SimularFretePage() {

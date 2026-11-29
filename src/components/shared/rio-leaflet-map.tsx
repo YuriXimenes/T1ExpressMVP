@@ -48,13 +48,19 @@ function PartnerMarker({
     }
   }, [isSelected]);
 
+  // O marcador é um <div> clicável (divIcon): sem isso o leitor de tela lê só "botão".
+  const label = `${partner.name} — ${partner.neighborhood}`;
+  useEffect(() => {
+    markerRef.current?.getElement()?.setAttribute("aria-label", label);
+  }, [label, isSelected]);
+
   return (
     <Marker
       ref={markerRef}
       position={[partner.coordinates.lat, partner.coordinates.lng]}
       icon={pinIcon(isSelected ? "#1d4ed8" : "#60a5fa", isSelected ? 26 : 18)}
       eventHandlers={{ click: () => onSelect(partner.id) }}
-      alt={`${partner.name} — ${partner.neighborhood}`}
+      alt={label}
     >
       <Popup closeButton={false} offset={[0, -4]}>
         <div className="min-w-40">

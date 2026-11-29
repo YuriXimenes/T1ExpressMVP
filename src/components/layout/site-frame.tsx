@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/footer";
 import { FrameSwitch } from "@/components/site-v2/frame-switch";
 import { V2Header } from "@/components/site-v2/header";
 import { V2Footer } from "@/components/site-v2/footer";
+import { CookieNotice } from "@/components/site-v2/cookie-notice";
 import type { SiteV2Area } from "@/lib/site-v2/areas";
 
 /**
@@ -20,13 +21,23 @@ export function SiteFrame({
   isStaging?: boolean;
   forceV2?: boolean;
 }) {
+  // Páginas legais e aviso de cookies só com a área "legal" ligada (Fase 6).
+  const legal = v2Areas.includes("legal");
   return (
     <FrameSwitch
       areas={v2Areas}
       isStaging={isStaging}
       forceV2={forceV2}
       current={{ header: <Header />, footer: <Footer /> }}
-      next={{ header: <V2Header />, footer: <V2Footer /> }}
+      next={{
+        header: <V2Header />,
+        footer: (
+          <>
+            <V2Footer legal={legal} />
+            {legal && <CookieNotice />}
+          </>
+        ),
+      }}
     >
       {children}
     </FrameSwitch>

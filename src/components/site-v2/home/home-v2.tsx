@@ -11,13 +11,14 @@ import { HomeHero } from "./hero";
 import { HomeComo } from "./como";
 import { HomePrice } from "./price";
 import { HomeFinal } from "./final";
+import { HomeCommunity } from "./community";
 import s from "./home.module.css";
 
 /**
  * Home do layout novo (área "home" da chave SITE_V2_AREAS).
  * Tudo que é número vem do catálogo: lojas, pontos, preços, guarda e rota de exemplo.
- * Decisões (plano): sem "Quem já usa" (sem depoimentos reais); tabela comparativa
- * completa vai para Simular frete.
+ * "Quem já usa" entrou com depoimentos ilustrativos (decisão de 2026-11-29; trocar por reais
+ * em lib/site-v2/testimonials.ts). A tabela comparativa completa fica em Simular frete.
  */
 export function HomeV2({ catalog }: { catalog: Catalog }) {
   const formula = threeStoreFormula(catalog.pricing);
@@ -57,8 +58,14 @@ export function HomeV2({ catalog }: { catalog: Catalog }) {
 
       <HomePrice first={formula.first} extra={formula.extra} insuranceBRL={BASE_INSURANCE_COVERAGE_BRL} example={example} />
 
-      <section className={cx(s.sec, s.container)} id="indicar" aria-label="Parcerias">
-        <div className={s.ctas}>
+      <HomeCommunity
+        logos={catalog.storeLogos}
+        storeCount={catalog.coletaPartners.length}
+        pointCount={catalog.pickupPartners.length}
+        first={formula.first}
+        extra={formula.extra}
+      >
+        <div className={s.ctas} id="indicar" role="group" aria-label="Parcerias">
           <div className={cx(s["cta-card"], s.primary)}>
             <div className={s["cta-lead"]}>
               <span className={s.ic}>
@@ -93,7 +100,7 @@ export function HomeV2({ catalog }: { catalog: Catalog }) {
             />
           </div>
         </div>
-      </section>
+      </HomeCommunity>
 
       <HomeFinal />
     </div>

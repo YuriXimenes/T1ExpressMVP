@@ -29,7 +29,7 @@ export function NetworkMapList({
 
   return (
     <ScrollReveal>
-      <div className="grid gap-8 lg:grid-cols-[42%_58%] lg:items-start lg:gap-10">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)] lg:items-start lg:gap-10">
         <div className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
           <div className="grid max-h-[420px] grid-cols-2 gap-3 overflow-y-auto pr-1">
             {partners.map((partner) => (

@@ -7,6 +7,7 @@ import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
   title: "Novo pedido",
+  robots: { index: false, follow: false },
 };
 
 export default function PedidoPage() {

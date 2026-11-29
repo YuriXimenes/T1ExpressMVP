@@ -9,6 +9,8 @@ import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
   title: "Criar conta",
+  description:
+    "Crie sua conta na T1 Express para juntar compras de várias lojas parceiras num só pacote e retirar perto de você.",
 };
 
 export default async function CreateAccountPage({

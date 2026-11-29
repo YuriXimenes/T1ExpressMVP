@@ -12,6 +12,8 @@ import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
   title: "Para lojas",
+  description:
+    "Seja uma loja parceira da T1 Express: venda para colecionadores de toda a cidade, a gente busca no balcão e entrega no ponto de retirada.",
 };
 
 const benefits = [

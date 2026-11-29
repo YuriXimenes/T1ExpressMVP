@@ -14,6 +14,8 @@ import {
 
 export const metadata: Metadata = {
   title: "Pontos T1",
+  description:
+    "Lojas parceiras onde você retira seus pedidos com um código de 6 dígitos. Veja endereços, horários e o mapa dos pontos no Rio de Janeiro.",
 };
 
 export default async function PontosT1Page() {

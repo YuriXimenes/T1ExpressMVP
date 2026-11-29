@@ -7,6 +7,7 @@ import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
   title: "Detalhes do pedido",
+  robots: { index: false, follow: false },
 };
 
 export default async function PedidoDetailPage({

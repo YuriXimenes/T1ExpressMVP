@@ -72,6 +72,8 @@ export function AvatarUploader({
           type="file"
           accept="image/*"
           className="sr-only"
+          tabIndex={-1}
+          aria-label="Escolher foto de perfil"
           onChange={handleChange}
         />
       </div>

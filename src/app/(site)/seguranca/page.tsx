@@ -12,6 +12,8 @@ import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
   title: "Segurança",
+  description:
+    "Como a T1 Express cuida das suas cartas: pacote lacrado, conferência com fotos, seguro por valor declarado e código de retirada.",
 };
 
 const pillars = [

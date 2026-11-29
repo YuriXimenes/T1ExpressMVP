@@ -16,6 +16,8 @@ export default async function NotFound() {
     const { pricing } = await getCatalog();
     return (
       <SiteFrame v2Areas={areas} isStaging={IS_STAGING} forceV2>
+        {/* React 19 leva o <title> para o <head>; o not-found não tem export de metadata. */}
+        <title>Página não encontrada | T1 Express</title>
         <NotFoundV2 first={pricing.baseBRL} extra={pricing.extraStoreBRL} />
       </SiteFrame>
     );

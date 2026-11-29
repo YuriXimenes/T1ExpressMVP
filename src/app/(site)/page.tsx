@@ -7,6 +7,17 @@ import { ForShopsSection } from "@/components/sections/for-shops-section";
 import { HomeV2 } from "@/components/site-v2/home/home-v2";
 import { getCatalog } from "@/lib/catalog/server";
 import { isSiteV2Enabled } from "@/lib/site-v2/server";
+import type { Metadata } from "next";
+
+// Com o layout novo, a descrição fala do serviço como ele é hoje (Rio de Janeiro).
+export function generateMetadata(): Metadata {
+  if (!isSiteV2Enabled("home")) return {};
+  return {
+    description:
+      "Compre em várias lojas de TCG e retire tudo junto num ponto perto de você, no Rio de Janeiro. Pacote lacrado, conferência com fotos e seguro incluso.",
+    alternates: { canonical: "/" },
+  };
+}
 
 export default async function Home() {
   const catalog = await getCatalog();

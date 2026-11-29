@@ -13,6 +13,7 @@ export const SITE_V2_AREAS = [
   "conta",
   "pedido",
   "pos-pedido",
+  "legal",
 ] as const;
 
 export type SiteV2Area = (typeof SITE_V2_AREAS)[number];
@@ -58,6 +59,10 @@ export function areaForPath(pathname: string): SiteV2Area | null {
     case "pedido":
     case "pagamento":
       return "pedido";
+    case "privacidade":
+    case "termos":
+      // Páginas legais (Fase 6): só existem com o layout novo.
+      return "legal";
     case "pedidos":
       // A confirmação do pagamento faz parte do fluxo do pedido (Fase 4).
       return p.endsWith("/confirmado") ? "pedido" : "pos-pedido";

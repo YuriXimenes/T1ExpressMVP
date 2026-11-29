@@ -5,6 +5,7 @@ import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
   title: "Pedido confirmado",
+  robots: { index: false, follow: false },
 };
 
 // Só existe no layout novo; no atual, o pagamento leva para Minha conta.

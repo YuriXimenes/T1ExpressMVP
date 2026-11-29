@@ -5,6 +5,7 @@ import { CatalogProvider } from "@/lib/catalog/provider";
 import { getCatalog } from "@/lib/catalog/server";
 import { IS_STAGING } from "@/lib/app-env";
 import { siteConfig } from "@/lib/constants";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const sans = Inter({
@@ -20,6 +21,14 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: siteConfig.name,
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: siteConfig.name,
+  },
+  twitter: { card: "summary_large_image" },
   title: {
     default: `${siteConfig.name} — ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,

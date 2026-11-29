@@ -5,6 +5,7 @@ import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
   title: "Confira seu pedido",
+  robots: { index: false, follow: false },
 };
 
 // Só existe no layout novo; no atual, o resumo fica dentro de /pedido.

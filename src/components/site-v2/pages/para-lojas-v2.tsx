@@ -39,6 +39,7 @@ export function ParaLojasV2({
 
       {/* Benefícios */}
       <div className={cx(s.container, s.overlap)}>
+        <h2 className="sr-only">Vantagens para a loja</h2>
         <div className={s["grid-4"]}>
           <article className={cx(s.card, s["card-2"], s["pb-feat"])}><span className={cx(s.ibox, s.lg)}><TrendingUp aria-hidden="true" /></span><h3>Venda para longe</h3><p>Clientes de bairros e cidades mais distantes passam a comprar mais da sua loja, sem você montar entrega.</p></article>
           <article className={cx(s.card, s["card-2"], s["pb-feat"])}><span className={cx(s.ibox, s.lg)}><Truck aria-hidden="true" /></span><h3>Sem operação própria</h3><p>Nada de motoboy, etiqueta ou fila nos Correios. A T1 recolhe o pedido direto no seu balcão.</p></article>

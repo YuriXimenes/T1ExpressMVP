@@ -46,7 +46,8 @@ const COLUMNS = [
 
 const h4 = "mb-2.5 font-t1-display text-sm font-normal tracking-[0.16em] text-t1-ink uppercase";
 
-export function V2Footer() {
+/** `legal`: mostra os links de Privacidade e Termos (área "legal" ligada). */
+export function V2Footer({ legal = false }: { legal?: boolean }) {
   return (
     <footer className="mt-[clamp(64px,8vw,96px)] border-t border-t1-line bg-[linear-gradient(180deg,#fff,#f3f6fb)]">
       <V2Container>
@@ -128,6 +129,16 @@ export function V2Footer() {
 
         <div className="flex flex-col gap-3 border-t border-t1-line py-6 text-[12.5px] text-t1-dim sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} T1 Express. Todos os direitos reservados.</span>
+          {legal && (
+            <nav aria-label="Informações legais" className="flex gap-5">
+              <Link href="/privacidade" className="flex min-h-10 items-center hover:text-t1-accent">
+                Privacidade
+              </Link>
+              <Link href="/termos" className="flex min-h-10 items-center hover:text-t1-accent">
+                Termos de uso
+              </Link>
+            </nav>
+          )}
         </div>
       </V2Container>
     </footer>
