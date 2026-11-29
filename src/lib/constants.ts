@@ -6,12 +6,16 @@ export const siteConfig = {
   contact: {
     email: "contato@t1express.com.br",
     phone: "0800 123 4567",
+    /** Horário de atendimento (rodapé do layout novo). */
+    hours: "Seg a sáb · 9h às 19h",
   },
   social: {
     facebook: "https://facebook.com",
     instagram: "https://instagram.com",
     twitter: "https://twitter.com",
     youtube: "https://youtube.com",
+    /** Perfil exibido no rodapé do layout novo. */
+    handle: "@t1express",
   },
 } as const;
 

@@ -3,8 +3,7 @@ import { Container } from "@/components/shared/container";
 import { InteractiveGridBackground } from "@/components/shared/interactive-grid-background";
 import { StubPageHero } from "@/components/shared/stub-page-hero";
 import { FreightSimulatorCard } from "@/components/sections/freight-simulator-card";
-import { MarketComparisonSection } from "@/components/sections/market-comparison-section";
-import { SimularV2 } from "@/components/site-v2/simular/simular-v2";
+import { SimularHy } from "@/components/site-v2/hy/simular";
 import { getCatalog } from "@/lib/catalog/server";
 import { isSiteV2Enabled } from "@/lib/site-v2/server";
 import {
@@ -24,19 +23,13 @@ export default async function SimularFretePage() {
     getFreightPickupPoints(),
   ]);
 
-  // Layout novo só quando a área "pedido" está ligada em SITE_V2_AREAS.
-  // A tabela comparativa completa (antes na Home) fica aqui, abaixo do simulador.
+  // Layout novo (cópia fiel do protótipo híbrido) só quando a área "pedido" está ligada.
   if (isSiteV2Enabled("pedido")) {
     const catalog = await getCatalog();
-    const neighborhoods = Object.fromEntries(
-      catalog.coletaPartners.map((p) => [p.id, p.neighborhood || p.city]),
+    const places = Object.fromEntries(
+      catalog.coletaPartners.map((p) => [p.id, { neighborhood: p.neighborhood || p.city, city: p.city }]),
     );
-    return (
-      <>
-        <SimularV2 originStores={originStores} pickupStores={pickupStores} neighborhoods={neighborhoods} />
-        <MarketComparisonSection />
-      </>
-    );
+    return <SimularHy originStores={originStores} pickupStores={pickupStores} places={places} />;
   }
 
   return (

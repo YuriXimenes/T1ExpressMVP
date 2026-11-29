@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Telas portadas do protótipo híbrido usam as classes do protótipo (ver site-v2/hy): o Tailwind não gera utilitários a partir delas. */
+@source not "../components/site-v2/hy";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

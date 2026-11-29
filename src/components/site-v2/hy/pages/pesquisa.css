@@ -1,0 +1,681 @@
+/* GERADO por ux-projeto/_ferramentas/port-hy/build_hy_css.py a partir do protótipo híbrido. Não editar à mão. */
+/* --- arquivo assets/pages/conta.css --- */
+.hy[data-page="pesquisa"] .conta-grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:1000px){
+.hy[data-page="pesquisa"] .conta-grid{grid-template-columns:300px minmax(0,1fr);gap:24px}
+.hy[data-page="pesquisa"] .conta-side{position:sticky;top:calc(var(--header-h) + 16px)}
+}
+@media (min-width:1600px){
+.hy[data-page="pesquisa"] .conta-grid{grid-template-columns:340px minmax(0,1fr)}
+}
+.hy[data-page="pesquisa"] .conta-side{border-radius:var(--radius);background:radial-gradient(90% 60% at 100% 0%,rgba(96,165,250,.14),transparent 60%),linear-gradient(180deg,#FFFFFF,var(--card-3));box-shadow:0 0 0 1px var(--line) inset,var(--shadow);padding:14px}
+.hy[data-page="pesquisa"] .side-who{display:none}
+.hy[data-page="pesquisa"] .side-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hy[data-page="pesquisa"] .side-stat{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line) inset,var(--shadow-sm);text-align:left;transition:box-shadow .2s,background .2s;min-width:0}
+.hy[data-page="pesquisa"] .side-stat:hover{box-shadow:0 0 0 1px var(--line-3) inset,var(--shadow-sm);background:var(--card-3)}
+.hy[data-page="pesquisa"] .side-stat[aria-current=true]{box-shadow:0 0 0 2px var(--brand) inset,0 10px 24px -16px rgba(37,99,235,.55);background:var(--brand-50)}
+.hy[data-page="pesquisa"] .side-stat[aria-current=true] small{color:var(--brand-800)}
+.hy[data-page="pesquisa"] .side-stat[aria-current=true] b{color:var(--brand-900)}
+.hy[data-page="pesquisa"] .side-stat small{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hy[data-page="pesquisa"] .side-stat b{font-family:var(--display);font-weight:400;font-size:clamp(18px,5vw,24px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hy[data-page="pesquisa"] .side-cta{margin-top:12px}
+.hy[data-page="pesquisa"] .side-extra{display:none}
+@media (min-width:1000px){
+.hy[data-page="pesquisa"] .conta-side{padding:22px}
+.hy[data-page="pesquisa"] .side-who{display:flex;align-items:center;gap:14px;padding-bottom:18px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.hy[data-page="pesquisa"] .side-who .avatar{width:52px;height:52px;font-size:16px}
+.hy[data-page="pesquisa"] .side-who b{display:block;font-size:16px;line-height:1.25}
+.hy[data-page="pesquisa"] .side-who span{display:block;font-size:12.5px;color:var(--muted);word-break:break-all}
+.hy[data-page="pesquisa"] .side-stats{grid-template-columns:1fr;gap:8px}
+.hy[data-page="pesquisa"] .side-stat{flex-direction:row;align-items:center;justify-content:space-between;min-height:56px;padding:0 16px}
+.hy[data-page="pesquisa"] .side-stat small{font-size:11px}
+.hy[data-page="pesquisa"] .side-cta{margin-top:16px}
+.hy[data-page="pesquisa"] .side-extra{display:block;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+}
+.hy[data-page="pesquisa"] .tabs-bar{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+@media (min-width:700px){
+.hy[data-page="pesquisa"] .tabs-bar{flex-direction:row;align-items:center;justify-content:space-between}
+}
+.hy[data-page="pesquisa"] .panel-head{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
+.hy[data-page="pesquisa"] .panel-head h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,36px);text-transform:uppercase;line-height:1.06}
+.hy[data-page="pesquisa"] .panel-head p{color:var(--muted);font-size:14px}
+.hy[data-page="pesquisa"] .orders{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1300px){
+.hy[data-page="pesquisa"] .orders.orders--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.hy[data-page="pesquisa"] .ocard{display:flex;flex-direction:column;gap:14px;border-radius:var(--radius);background:var(--card);box-shadow:0 0 0 1px var(--line) inset,var(--shadow-sm);padding:18px;transition:box-shadow .2s;min-width:0}
+.hy[data-page="pesquisa"] .ocard:hover{box-shadow:0 0 0 1px var(--line-2) inset,var(--shadow)}
+.hy[data-page="pesquisa"] .ocard.is-attn{box-shadow:0 0 0 1px var(--warn-line) inset,inset 4px 0 0 var(--warn),var(--shadow-sm)}
+.hy[data-page="pesquisa"] .ocard.is-ready{background:linear-gradient(180deg,#F5FDF8,#fff 45%);box-shadow:0 0 0 1px var(--ok-line) inset,inset 4px 0 0 var(--ok),0 18px 40px -24px rgba(21,128,61,.45)}
+@media (min-width:700px){
+.hy[data-page="pesquisa"] .ocard{padding:22px}
+}
+.hy[data-page="pesquisa"] .ocard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hy[data-page="pesquisa"] .ocard-code{font-family:var(--display);font-size:24px;line-height:1.05;letter-spacing:.02em}
+.hy[data-page="pesquisa"] .ocard-code a:hover{color:var(--accent)}
+.hy[data-page="pesquisa"] .ocard-date{font-size:12.5px;color:var(--dim);margin-top:2px}
+.hy[data-page="pesquisa"] .ocard-stage{font-size:12.5px;color:var(--muted);margin-top:8px}
+.hy[data-page="pesquisa"] .ocard-meta{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:561px){
+.hy[data-page="pesquisa"] .ocard-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.hy[data-page="pesquisa"] .meta{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.hy[data-page="pesquisa"] .meta > svg{width:18px;height:18px;flex:none;color:var(--accent);margin-top:2px}
+.hy[data-page="pesquisa"] .meta small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.hy[data-page="pesquisa"] .meta span{display:block;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.hy[data-page="pesquisa"] .meta .strong{font-weight:600}
+.hy[data-page="pesquisa"] .logos{display:flex;align-items:center}
+.hy[data-page="pesquisa"] .logos .logo{box-shadow:0 0 0 1px var(--line) inset,0 0 0 2px var(--card)}
+.hy[data-page="pesquisa"] .logos .logo--dark{box-shadow:0 0 0 2px var(--card)}
+.hy[data-page="pesquisa"] .logos .logo + .logo{margin-left:-8px}
+.hy[data-page="pesquisa"] .ocard-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line)}
+.hy[data-page="pesquisa"] .ocard-total small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.hy[data-page="pesquisa"] .ocard-total b{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.1}
+.hy[data-page="pesquisa"] .ocard-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:560px){
+.hy[data-page="pesquisa"] .ocard-actions{width:100%}
+.hy[data-page="pesquisa"] .ocard-actions .pill{flex:1 1 auto}
+}
+.hy[data-page="pesquisa"] .ocard-note{font-size:13px;color:var(--muted);padding:10px 12px;border-radius:12px;background:var(--sunken);box-shadow:0 0 0 1px var(--line) inset}
+.hy[data-page="pesquisa"] .ocard-note b{color:var(--ink)}
+.hy[data-page="pesquisa"] .attn-list{display:grid;gap:10px;margin-bottom:16px}
+.hy[data-page="pesquisa"] .attn{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;font-size:14px}
+.hy[data-page="pesquisa"] .attn > svg{width:20px;height:20px;flex:none}
+.hy[data-page="pesquisa"] .attn .grow{flex:1;min-width:0}
+.hy[data-page="pesquisa"] .attn b{display:block}
+.hy[data-page="pesquisa"] .attn--warn{background:var(--warn-bg);box-shadow:0 0 0 1px var(--warn-line) inset;color:var(--warn-ink)}
+.hy[data-page="pesquisa"] .attn--warn > svg{color:var(--warn)}
+.hy[data-page="pesquisa"] .attn--ok{background:var(--ok-bg);box-shadow:0 0 0 1px var(--ok-line) inset;color:var(--ok-ink)}
+.hy[data-page="pesquisa"] .attn--ok > svg{color:var(--ok)}
+.hy[data-page="pesquisa"] .attn b{color:var(--ink)}
+@media (max-width:560px){
+.hy[data-page="pesquisa"] .attn{flex-wrap:wrap}
+.hy[data-page="pesquisa"] .attn .pill{width:100%}
+}
+.hy[data-page="pesquisa"] .stars{display:inline-flex;gap:2px;color:#F59E0B;vertical-align:middle}
+.hy[data-page="pesquisa"] .stars svg{width:15px;height:15px}
+.hy[data-page="pesquisa"] .stars .off{color:var(--line-2)}
+.hy[data-page="pesquisa"] .credit-hero{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){
+.hy[data-page="pesquisa"] .credit-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+}
+.hy[data-page="pesquisa"] .credit-balance small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.92}
+.hy[data-page="pesquisa"] .credit-balance .big{font-family:var(--display);font-size:clamp(48px,7vw,72px);line-height:1;margin-top:8px}
+.hy[data-page="pesquisa"] .statement{display:grid}
+.hy[data-page="pesquisa"] .statement li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.hy[data-page="pesquisa"] .statement li:last-child{border-bottom:0}
+.hy[data-page="pesquisa"] .statement .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.hy[data-page="pesquisa"] .statement .ic svg{width:18px;height:18px}
+.hy[data-page="pesquisa"] .statement .ic.in{background:var(--ok-bg);color:var(--ok-ink);box-shadow:0 0 0 1px var(--ok-line) inset}
+.hy[data-page="pesquisa"] .statement .ic.out{background:var(--danger-bg);color:var(--danger-ink);box-shadow:0 0 0 1px var(--danger-line) inset}
+.hy[data-page="pesquisa"] .statement b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.hy[data-page="pesquisa"] .statement small{display:block;font-size:12.5px;color:var(--dim)}
+.hy[data-page="pesquisa"] .statement .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hy[data-page="pesquisa"] .statement .amt.in{color:var(--ok-ink)}
+.hy[data-page="pesquisa"] .statement .amt.out{color:var(--danger-ink)}
+.hy[data-page="pesquisa"] .settings{display:grid;gap:18px}
+.hy[data-page="pesquisa"] .fs{border:0;display:grid;gap:14px}
+.hy[data-page="pesquisa"] .fs legend,.hy[data-page="pesquisa"] .fs-title{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px;padding:0}
+.hy[data-page="pesquisa"] .fs-sub{font-size:13px;color:var(--muted);margin-top:-8px}
+.hy[data-page="pesquisa"] .row-num{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) 110px}
+.hy[data-page="pesquisa"] .chips{display:flex;flex-wrap:wrap;gap:8px}
+.hy[data-page="pesquisa"] .chip{min-height:44px}
+.hy[data-page="pesquisa"] .chip .logo{width:26px;height:26px;padding:2px;border-radius:7px;margin-left:-6px}
+.hy[data-page="pesquisa"] .chip.on svg.ck{display:inline}
+.hy[data-page="pesquisa"] .chip svg.ck{display:none}
+.hy[data-page="pesquisa"] .save-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:560px){
+.hy[data-page="pesquisa"] .save-bar .pill{width:100%}
+}
+.hy[data-page="pesquisa"] .order-hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.hy[data-page="pesquisa"] .stage-card{display:grid;gap:18px}
+.hy[data-page="pesquisa"] .stage-now{display:flex;gap:14px;align-items:flex-start}
+.hy[data-page="pesquisa"] .stage-now h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,3.4vw,40px);line-height:1.04;text-transform:uppercase}
+.hy[data-page="pesquisa"] .stage-now p{color:var(--muted);margin-top:6px}
+.hy[data-page="pesquisa"] .code-box{display:grid;gap:14px;padding:18px;border-radius:18px;background:linear-gradient(180deg,var(--ok-bg),#fff);box-shadow:0 0 0 1px var(--ok-line) inset}
+.hy[data-page="pesquisa"] .code-box .digits{flex-wrap:nowrap}
+@media (max-width:380px){
+.hy[data-page="pesquisa"] .code-box .digits span{width:36px;height:48px;font-size:26px}
+}
+.hy[data-page="pesquisa"] .code-deadline{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
+.hy[data-page="pesquisa"] .code-deadline svg{width:16px;height:16px;color:var(--ok)}
+.hy[data-page="pesquisa"] .store-block{padding:16px;border-radius:18px;background:var(--card-3);box-shadow:0 0 0 1px var(--line) inset}
+.hy[data-page="pesquisa"] .store-block + .store-block{margin-top:12px}
+.hy[data-page="pesquisa"] .store-block-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hy[data-page="pesquisa"] .store-block-head .grow{flex:1;min-width:0}
+.hy[data-page="pesquisa"] .store-block-head b{display:block;font-size:15px}
+.hy[data-page="pesquisa"] .store-block-head span{display:block;font-size:12.5px;color:var(--muted)}
+.hy[data-page="pesquisa"] .items{margin-top:12px;display:grid;gap:12px}
+.hy[data-page="pesquisa"] .items h4{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:6px}
+.hy[data-page="pesquisa"] .items h4 svg{width:14px;height:14px}
+.hy[data-page="pesquisa"] .item-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.hy[data-page="pesquisa"] .item-row:last-child{border-bottom:0}
+.hy[data-page="pesquisa"] .item-row .nm{min-width:0;overflow-wrap:anywhere}
+.hy[data-page="pesquisa"] .item-row .nm small{display:block;color:var(--dim);font-size:12px}
+.hy[data-page="pesquisa"] .item-row .pr{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hy[data-page="pesquisa"] .store-sub{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.hy[data-page="pesquisa"] .store-sub b{color:var(--ink)}
+.hy[data-page="pesquisa"] .pickup-map{position:relative;height:120px;border-radius:14px;overflow:hidden;margin-top:14px;background:
+  linear-gradient(90deg,rgba(100,116,139,.09) 1px,transparent 1px) 0 0/28px 28px,
+  linear-gradient(rgba(100,116,139,.09) 1px,transparent 1px) 0 0/28px 28px,
+  radial-gradient(60% 80% at 60% 50%,rgba(96,165,250,.28),transparent 70%),#EAF1FB;box-shadow:0 0 0 1px var(--line) inset}
+.hy[data-page="pesquisa"] .pickup-map::before{content:"";position:absolute;left:-10%;right:-10%;top:58%;height:10px;background:#fff;box-shadow:0 0 0 1px #D6E0EE;transform:rotate(-8deg)}
+.hy[data-page="pesquisa"] .pickup-map::after{content:"";position:absolute;top:-10%;bottom:-10%;left:38%;width:8px;background:#fff;box-shadow:0 0 0 1px #D6E0EE;transform:rotate(12deg)}
+.hy[data-page="pesquisa"] .pickup-map .pin{position:absolute;left:58%;top:50%;transform:translate(-50%,-100%);z-index:1;color:#fff;display:grid;place-items:center;width:40px;height:40px;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--brand);box-shadow:var(--glow)}
+.hy[data-page="pesquisa"] .pickup-map .pin svg{rotate:45deg;width:18px;height:18px}
+.hy[data-page="pesquisa"] .pickup-map .cap{position:absolute;left:8px;bottom:6px;font-size:10.5px;color:var(--muted);z-index:1;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.9)}
+.hy[data-page="pesquisa"] .kv .warn-v{color:var(--warn-ink)}
+.hy[data-page="pesquisa"] .side-stack{display:grid;gap:18px}
+.hy[data-page="pesquisa"] .occ-item{padding:14px;border-radius:16px;background:var(--card-3);box-shadow:0 0 0 1px var(--line) inset;display:grid;gap:8px}
+.hy[data-page="pesquisa"] .occ-item + .occ-item{margin-top:10px}
+.hy[data-page="pesquisa"] .occ-item p{font-size:13.5px;color:var(--muted);overflow-wrap:anywhere}
+.hy[data-page="pesquisa"] .tag.muted{background:var(--sunken);color:var(--muted);box-shadow:0 0 0 1px var(--line-2) inset}
+.hy[data-page="pesquisa"] .tag.info{background:var(--info-bg);color:var(--info-ink);box-shadow:0 0 0 1px var(--info-line) inset}
+.hy[data-page="pesquisa"] .rate-stars{display:flex;gap:6px}
+.hy[data-page="pesquisa"] .rate-stars label{cursor:pointer;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;color:var(--line-3);background:#fff;box-shadow:0 0 0 1px var(--line-2) inset;transition:color .15s,background .15s}
+.hy[data-page="pesquisa"] .rate-stars label svg{width:24px;height:24px}
+.hy[data-page="pesquisa"] .rate-stars input{position:absolute;opacity:0;pointer-events:none}
+.hy[data-page="pesquisa"] .rate-stars label.lit{color:#F59E0B;background:var(--warn-bg);box-shadow:0 0 0 1px var(--warn-line) inset}
+.hy[data-page="pesquisa"] .rate-stars input:focus-visible + label{outline:2px solid var(--brand);outline-offset:2px}
+.hy[data-page="pesquisa"] .proto-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;background:var(--warn-bg);box-shadow:0 0 0 1px var(--warn-line) inset;font-size:13px;font-weight:500;color:var(--warn-ink)}
+.hy[data-page="pesquisa"] .proto-strip > svg{width:18px;height:18px;flex:none;color:var(--warn)}
+.hy[data-page="pesquisa"] .proto-strip .pill{min-height:44px}
+.hy[data-page="pesquisa"] .sticky-cta .pill{flex:none}
+.hy[data-page="pesquisa"] .type-grid{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:561px){
+.hy[data-page="pesquisa"] .type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.hy[data-page="pesquisa"] .photos{display:flex;flex-wrap:wrap;gap:10px}
+.hy[data-page="pesquisa"] .photo{position:relative;width:88px;height:88px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line-2) inset;background:var(--sunken)}
+.hy[data-page="pesquisa"] .photo img{width:100%;height:100%;object-fit:cover}
+.hy[data-page="pesquisa"] .photo button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(11,18,32,.78);color:#fff}
+.hy[data-page="pesquisa"] .photo button svg{width:14px;height:14px}
+.hy[data-page="pesquisa"] .drop{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:88px;padding:16px;border-radius:14px;border:1.5px dashed var(--line-3);color:var(--muted);text-align:center;cursor:pointer;font-size:13.5px;transition:border-color .2s,background .2s}
+.hy[data-page="pesquisa"] .drop:hover,.hy[data-page="pesquisa"] .drop.over{border-color:var(--brand);background:var(--brand-50)}
+.hy[data-page="pesquisa"] .drop svg{width:22px;height:22px;color:var(--accent)}
+.hy[data-page="pesquisa"] .drop:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+.hy[data-page="pesquisa"] .occ-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hy[data-page="pesquisa"] .occ-steps li{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;color:var(--dim);min-width:0}
+.hy[data-page="pesquisa"] .occ-steps li::before{content:"";height:6px;border-radius:4px;background:var(--line-2)}
+.hy[data-page="pesquisa"] .occ-steps li.done{color:var(--muted)}
+.hy[data-page="pesquisa"] .occ-steps li.done::before{background:var(--brand)}
+.hy[data-page="pesquisa"] .occ-steps li.on{color:var(--ink)}
+.hy[data-page="pesquisa"] .occ-steps li.on::before{background:var(--sky);box-shadow:0 0 0 2px rgba(96,165,250,.3)}
+.hy[data-page="pesquisa"] .chat{display:flex;flex-direction:column;gap:14px;padding:4px 0}
+.hy[data-page="pesquisa"] .msg{display:flex;gap:10px;align-items:flex-end;max-width:min(560px,92%)}
+.hy[data-page="pesquisa"] .msg .avatar{width:32px;height:32px;font-size:11px}
+.hy[data-page="pesquisa"] .msg .bubble{padding:12px 14px;border-radius:18px 18px 18px 6px;background:#fff;box-shadow:0 0 0 1px var(--line) inset,var(--shadow-sm);font-size:14.5px;line-height:1.5;overflow-wrap:anywhere;min-width:0}
+.hy[data-page="pesquisa"] .msg .who{display:block;font-size:11.5px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.hy[data-page="pesquisa"] .msg time{display:block;font-size:11px;color:var(--dim);margin-top:6px}
+.hy[data-page="pesquisa"] .msg.me{align-self:flex-end;flex-direction:row-reverse}
+.hy[data-page="pesquisa"] .msg.me .bubble{background:#1d4ed8 linear-gradient(160deg,#1d4ed8,#2563eb);box-shadow:0 10px 22px -14px rgba(37,99,235,.7);border-radius:18px 18px 6px 18px;color:#fff}
+.hy[data-page="pesquisa"] .msg.me time{color:#fff;opacity:.9}
+.hy[data-page="pesquisa"] .msg.me .who{color:#fff}
+.hy[data-page="pesquisa"] .msg .photos{margin-top:8px}
+.hy[data-page="pesquisa"] .msg .photo{width:72px;height:72px}
+.hy[data-page="pesquisa"] .typing{display:inline-flex;gap:4px;padding:14px 16px;border-radius:18px 18px 18px 6px;background:#fff;box-shadow:0 0 0 1px var(--line-2) inset}
+.hy[data-page="pesquisa"] .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+.hy[data-page="pesquisa"] .typing i:nth-child(2){animation-delay:.2s}
+.hy[data-page="pesquisa"] .typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.25}}
+.hy[data-page="pesquisa"] .composer{display:flex;gap:10px;align-items:flex-end}
+.hy[data-page="pesquisa"] .composer .textarea{min-height:52px;height:52px;max-height:160px;padding-top:14px}
+.hy[data-page="pesquisa"] .composer .round{flex:none}
+.hy[data-page="pesquisa"] .sys-note{align-self:center;font-size:12px;color:var(--dim);text-align:center;padding:4px 12px;border-radius:999px;background:var(--sunken);box-shadow:0 0 0 1px var(--line) inset}
+.hy[data-page="pesquisa"] .pickup-wrap{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:1000px){
+.hy[data-page="pesquisa"] .pickup-wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+}
+.hy[data-page="pesquisa"] .counter{border-radius:28px;background:#fff;color:#0b1220;padding:24px 18px;text-align:center;box-shadow:0 0 0 1px var(--line) inset,0 0 0 6px var(--brand-tint),0 40px 90px -36px rgba(30,64,175,.45)}
+@media (min-width:700px){
+.hy[data-page="pesquisa"] .counter{padding:36px 32px}
+}
+.hy[data-page="pesquisa"] .counter .k{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#1d4ed8}
+.hy[data-page="pesquisa"] .counter .order{font-family:var(--display);font-size:22px;letter-spacing:.04em;margin-top:6px;color:#0b1220}
+.hy[data-page="pesquisa"] .big-code{display:flex;justify-content:center;gap:clamp(4px,1.6vw,10px);margin:18px 0 8px}
+.hy[data-page="pesquisa"] .big-code span{width:clamp(42px,12.5vw,84px);height:clamp(60px,17vw,110px);border-radius:14px;display:grid;place-items:center;background:#0b1220;color:#fff;font-family:var(--display);font-size:clamp(34px,10vw,68px);line-height:1}
+.hy[data-page="pesquisa"] .big-code span:nth-child(3){margin-right:clamp(6px,2vw,16px)}
+.hy[data-page="pesquisa"] .counter .spoken{font-size:14px;color:#334155;font-weight:600}
+.hy[data-page="pesquisa"] .qr{width:min(200px,60%);margin:20px auto 6px;padding:10px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #cbd5e1 inset}
+.hy[data-page="pesquisa"] .qr svg{width:100%;height:auto}
+.hy[data-page="pesquisa"] .counter .fine{color:#475569}
+.hy[data-page="pesquisa"] .counter-meta{display:grid;gap:10px;margin-top:20px;text-align:left}
+@media (min-width:561px){
+.hy[data-page="pesquisa"] .counter-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.hy[data-page="pesquisa"] .counter-meta > div{padding:12px 14px;border-radius:14px;background:#f1f5f9;box-shadow:0 0 0 1px #e2e8f0 inset}
+.hy[data-page="pesquisa"] .counter-meta small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#475569}
+.hy[data-page="pesquisa"] .counter-meta b{display:block;font-size:15px;color:#0b1220;line-height:1.35}
+.hy[data-page="pesquisa"] .counter-meta span{display:block;font-size:12.5px;color:#334155}
+.hy[data-page="pesquisa"] .counter:fullscreen{display:flex;flex-direction:column;justify-content:center;overflow:auto;border-radius:0}
+.hy[data-page="pesquisa"] .steps-num{display:grid;gap:12px;counter-reset:s}
+.hy[data-page="pesquisa"] .steps-num li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;font-size:14.5px;color:var(--muted)}
+.hy[data-page="pesquisa"] .steps-num li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font-family:var(--display);font-size:16px}
+.hy[data-page="pesquisa"] .steps-num b{color:var(--ink);display:block}
+.hy[data-page="pesquisa"] .survey{width:min(calc(100% - 2 * var(--gut)),760px);margin-inline:auto}
+.hy[data-page="pesquisa"] .nps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+@media (min-width:561px){
+.hy[data-page="pesquisa"] .nps{grid-template-columns:repeat(11,minmax(0,1fr))}
+}
+.hy[data-page="pesquisa"] .nps label{position:relative;cursor:pointer}
+.hy[data-page="pesquisa"] .nps input{position:absolute;opacity:0;pointer-events:none}
+.hy[data-page="pesquisa"] .nps span{display:grid;place-items:center;min-height:48px;border-radius:12px;font-family:var(--display);font-size:20px;color:var(--ink);background:#fff;box-shadow:0 0 0 1px var(--line-2) inset;transition:background .15s,box-shadow .15s}
+.hy[data-page="pesquisa"] .nps label:hover span{box-shadow:0 0 0 1px var(--line-3) inset;background:var(--card-3)}
+.hy[data-page="pesquisa"] .nps input:checked + span{background:var(--brand);box-shadow:0 0 0 2px var(--brand-700) inset,var(--glow);color:#fff}
+.hy[data-page="pesquisa"] .nps input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+.hy[data-page="pesquisa"] .nps-ends{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:8px}
+.hy[data-page="pesquisa"] .q{border:0;display:grid;gap:10px}
+.hy[data-page="pesquisa"] .q legend{font-size:16px;font-weight:600;margin-bottom:6px;padding:0}
+.hy[data-page="pesquisa"] .q legend small{display:block;font-size:12.5px;font-weight:400;color:var(--dim);margin-top:2px}
+.hy[data-page="pesquisa"] .q + .q{margin-top:26px}
+.hy[data-page="pesquisa"] .choice-grid{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:561px){
+.hy[data-page="pesquisa"] .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.hy[data-page="pesquisa"] .choice-grid .option{min-height:56px}
+.hy[data-page="pesquisa"] .scale5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.hy[data-page="pesquisa"] .scale5 label{position:relative;cursor:pointer}
+.hy[data-page="pesquisa"] .scale5 input{position:absolute;opacity:0;pointer-events:none}
+.hy[data-page="pesquisa"] .scale5 span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 2px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line-2) inset;font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
+.hy[data-page="pesquisa"] .scale5 span b{font-family:var(--display);font-weight:400;font-size:20px;color:var(--ink)}
+.hy[data-page="pesquisa"] .scale5 input:checked + span{background:var(--brand-50);box-shadow:0 0 0 2px var(--brand) inset,0 10px 22px -16px rgba(37,99,235,.6);color:var(--brand-800)}
+.hy[data-page="pesquisa"] .scale5 input:checked + span b{color:var(--brand-900)}
+.hy[data-page="pesquisa"] .scale5 input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+.hy[data-page="pesquisa"] .survey-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+@media (max-width:560px){
+.hy[data-page="pesquisa"] .survey-nav{flex-direction:column-reverse}
+.hy[data-page="pesquisa"] .survey-nav .pill{width:100%}
+}
+.hy[data-page="pesquisa"] details > summary{cursor:pointer}
+.hy[data-page="pesquisa"] details > summary::-webkit-details-marker{display:none}
+.hy[data-page="pesquisa"] details[open] > summary svg{transform:rotate(0)}
+.hy[data-page="pesquisa"] .ink{color:var(--ink)}
+.hy[data-page="pesquisa"] .mt-6{margin-top:6px}
+.hy[data-page="pesquisa"] .gap-8{--gap:8px}
+.hy[data-page="pesquisa"] .w-break{overflow-wrap:anywhere}
+.hy[data-page="pesquisa"] .card-title-sm{font-family:var(--display);font-weight:400;font-size:22px;text-transform:uppercase;line-height:1.08}
+.hy[data-page="pesquisa"] .ic-inline{display:inline-flex;align-items:center;gap:6px}
+.hy[data-page="pesquisa"] .ic-inline svg{width:16px;height:16px}
+.hy[data-page="pesquisa"] .only-desktop-flex{display:none!important}
+@media (min-width:1000px){
+.hy[data-page="pesquisa"] .only-desktop-flex{display:inline-flex!important}
+}
+.hy[data-page="pesquisa"] .ocard-code a{display:inline-flex;align-items:center;min-height:44px}
+.hy[data-page="pesquisa"] .ocard-top .ocard-code{margin-top:-8px}
+.hy[data-page="pesquisa"] #panel-historico .seg button{min-height:44px}
+.hy[data-page="pesquisa"] .meta span.logos,.hy[data-page="pesquisa"] .meta span.cluster{display:flex}
+.hy[data-page="pesquisa"] .meta span.logos .logo{display:grid}
+.hy[data-page="pesquisa"] .store-block-head .grow{flex:1 1 180px}
+.hy[data-page="pesquisa"] .kv .v{white-space:nowrap}
+.hy[data-page="pesquisa"] .kv .k{min-width:0}
+.hy[data-page="pesquisa"] .tabs-bar .tab[aria-selected=true] .count,.hy[data-page="pesquisa"] .tabs-bar .tab.on .count{background:#fff;color:var(--brand-800)}
+.hy[data-page="pesquisa"] .card-blue.credit-balance{background-color:#1d4ed8}
+/* --- arquivo assets/hibrido.css --- */
+.hy[data-page="pesquisa"] .proto-tab,.hy[data-page="pesquisa"] #t1Proto{display:none!important}
+.hy[data-page="pesquisa"]{scroll-behavior:smooth}
+.hy[data-page="pesquisa"] .hy-final-frame{padding-inline:0}
+.hy[data-page="pesquisa"] .hy-final-frame .final{border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
+.hy[data-page="pesquisa"][data-page="home"] .site-footer{margin-top:0}
+.hy[data-page="pesquisa"] .hy-logos{padding:clamp(48px,6vw,72px) 0 8px;overflow:hidden}
+.hy[data-page="pesquisa"] .hy-logos-title{margin:0;text-align:center;font-family:var(--display);font-size:clamp(18px,2vw,22px);letter-spacing:.06em;text-transform:uppercase;color:var(--label)}
+.hy[data-page="pesquisa"] .hy-logos-title .eyebrow{display:block;margin-bottom:8px}
+.hy[data-page="pesquisa"] .hy-marquee{margin-top:32px;position:relative;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);
+          mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent)}
+.hy[data-page="pesquisa"] .hy-marquee-track{display:flex;width:max-content;align-items:center;gap:clamp(56px,6vw,96px);animation:hyMarquee 40s linear infinite}
+.hy[data-page="pesquisa"] .hy-marquee:hover .hy-marquee-track{animation-play-state:paused}
+.hy[data-page="pesquisa"] .hy-logo{height:64px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.hy[data-page="pesquisa"] .hy-logo img{height:100%;width:auto;object-fit:contain;user-select:none}
+.hy[data-page="pesquisa"] .hy-logo.dk{background:var(--logo-dark);border-radius:10px;padding:10px 18px}
+@keyframes hyMarquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+.hy[data-page="pesquisa"] .hy-marquee-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;padding-inline:16px}
+.hy[data-page="pesquisa"] .hy-marquee-track [aria-hidden="true"]{display:none}
+}
+.hy[data-page="pesquisa"] .hy-head{max-width:760px;margin:0 auto;text-align:center}
+.hy[data-page="pesquisa"] .hy-head h2{margin-top:10px;font-size:clamp(40px,5.4vw,76px);color:var(--ink)}
+.hy[data-page="pesquisa"] .hy-head p{margin:16px auto 0;max-width:620px;font-size:17px;line-height:1.6;color:var(--muted)}
+.hy[data-page="pesquisa"] .hy-net{margin-top:48px;display:grid;gap:28px}
+@media (min-width:1024px){
+.hy[data-page="pesquisa"] .hy-net{grid-template-columns:42% 1fr;align-items:start;gap:36px}
+}
+.hy[data-page="pesquisa"] .hy-net-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:420px;overflow-y:auto;padding:2px 4px 2px 2px}
+.hy[data-page="pesquisa"] .hy-pcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 12px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--card);text-align:center;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s,background .2s}
+.hy[data-page="pesquisa"] .hy-pcard:hover{border-color:var(--line-2)}
+.hy[data-page="pesquisa"] .hy-pcard.on{border-color:var(--brand);background:var(--brand-50);box-shadow:0 0 0 3px var(--brand-tint)}
+.hy[data-page="pesquisa"] .hy-pcard:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hy[data-page="pesquisa"] .hy-plogo{width:56px;height:56px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff}
+.hy[data-page="pesquisa"] .hy-plogo.dk{background:var(--logo-dark)}
+.hy[data-page="pesquisa"] .hy-plogo img{width:100%;height:100%;object-fit:contain;padding:6px}
+.hy[data-page="pesquisa"] .hy-pname{font-weight:700;color:var(--ink);line-height:1.25}
+.hy[data-page="pesquisa"] .hy-ploc{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--dim)}
+.hy[data-page="pesquisa"] .hy-ploc svg{width:14px;height:14px;flex-shrink:0}
+.hy[data-page="pesquisa"] .hy-pbadge{margin-top:2px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:12px;font-weight:600}
+.hy[data-page="pesquisa"] .hy-pbadge svg{width:14px;height:14px}
+.hy[data-page="pesquisa"] .hy-net-map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--sunken)}
+.hy[data-page="pesquisa"] #netMap{height:420px;width:100%;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:14px}
+.hy[data-page="pesquisa"] #netMap.leaflet-container{display:block;font-family:var(--text)}
+.hy[data-page="pesquisa"] .leaflet-popup-content{font-size:14px;line-height:1.45;color:var(--ink)}
+.hy[data-page="pesquisa"] .leaflet-popup-content span{color:var(--muted)}
+.hy[data-page="pesquisa"] .leaflet-popup-content small{color:var(--dim)}
+.hy[data-page="pesquisa"] .hy-pbadge{white-space:nowrap}
+@media (max-width:560px){
+.hy[data-page="pesquisa"] .hy-net-list{max-height:none;gap:10px}
+.hy[data-page="pesquisa"] .hy-pcard{padding:14px 8px}
+.hy[data-page="pesquisa"] .hy-pbadge{font-size:11px;padding:4px 8px;gap:4px}
+.hy[data-page="pesquisa"] .hy-pbadge svg{width:12px;height:12px}
+.hy[data-page="pesquisa"] #netMap{height:340px}
+}
+.hy[data-page="pesquisa"] .hy-map{isolation:isolate;background:var(--sunken)}
+.hy[data-page="pesquisa"] .hy-net-map{isolation:isolate}
+.hy[data-page="pesquisa"] .hy-map #leafletMap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:14px}
+.hy[data-page="pesquisa"] .hy-map #leafletMap.leaflet-container{display:block;font-family:var(--text)}
+@media (max-width:999px){
+.hy[data-page="pesquisa"] .hy-map{aspect-ratio:auto;height:420px}
+}
+@media (max-width:560px){
+.hy[data-page="pesquisa"] .hy-map{height:360px}
+}
+.hy[data-page="pesquisa"] .pts-intro .mk{border-radius:12px;background:var(--brand-50);color:var(--accent)}
+.hy[data-page="pesquisa"] .pts-intro .mk svg{width:20px;height:20px}
+.hy[data-page="pesquisa"] .hy-paths{display:grid;gap:18px;margin-top:28px}
+@media (min-width:900px){
+.hy[data-page="pesquisa"] .hy-paths{grid-template-columns:1.25fr 1fr}
+}
+.hy[data-page="pesquisa"] .hy-path{position:relative;display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:var(--radius);overflow:hidden}
+.hy[data-page="pesquisa"] .hy-path h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,3vw,38px);line-height:1.08}
+.hy[data-page="pesquisa"] .hy-path-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
+.hy[data-page="pesquisa"] .hy-path-ico svg{width:24px;height:24px}
+.hy[data-page="pesquisa"] .hy-path-kicker{font-family:var(--display);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.hy[data-page="pesquisa"] .hy-path-cta{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.hy[data-page="pesquisa"] .hy-path-cta span{font-size:13px}
+.hy[data-page="pesquisa"] .hy-path--loja{color:#fff;background:radial-gradient(60% 80% at 100% 0,rgba(96,165,250,.45),transparent 60%),linear-gradient(140deg,#2563eb,#1d4ed8 55%,#1e3a8a);box-shadow:0 24px 50px -24px rgba(29,78,216,.6)}
+.hy[data-page="pesquisa"] .hy-path--loja .hy-path-ico{background:rgba(255,255,255,.16);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset}
+.hy[data-page="pesquisa"] .hy-path--loja .hy-path-kicker{color:#BFDBFE}
+.hy[data-page="pesquisa"] .hy-path--loja .hy-path-cta span{color:#DBEAFE}
+.hy[data-page="pesquisa"] .hy-path-roles{display:grid;gap:10px;margin:2px 0 0;padding:0;list-style:none}
+.hy[data-page="pesquisa"] .hy-path-roles li{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(255,255,255,.18) inset;font-size:14.5px;line-height:1.5;color:#E0EAFF}
+.hy[data-page="pesquisa"] .hy-path-roles li b{color:#fff}
+.hy[data-page="pesquisa"] .hy-path-roles svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;color:#BFDBFE}
+.hy[data-page="pesquisa"] .hy-path--cliente{background:var(--card);box-shadow:0 0 0 1.5px var(--accent-line) inset,var(--shadow-sm)}
+.hy[data-page="pesquisa"] .hy-path--cliente .hy-path-ico{background:var(--brand-50);color:var(--accent);box-shadow:0 0 0 1px var(--info-line) inset}
+.hy[data-page="pesquisa"] .hy-path--cliente .hy-path-kicker{color:var(--accent)}
+.hy[data-page="pesquisa"] .hy-path--cliente h3{color:var(--ink)}
+.hy[data-page="pesquisa"] .hy-path--cliente p{color:var(--muted);font-size:15px;line-height:1.6}
+.hy[data-page="pesquisa"] .hy-next{margin-top:18px;padding:24px 28px}
+.hy[data-page="pesquisa"] .hy-steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
+@media (min-width:700px){
+.hy[data-page="pesquisa"] .hy-steps{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1100px){
+.hy[data-page="pesquisa"] .hy-steps{grid-template-columns:repeat(4,1fr);gap:20px}
+}
+.hy[data-page="pesquisa"] .hy-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.hy[data-page="pesquisa"] .hy-steps .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--brand-50);color:var(--brand-700);box-shadow:0 0 0 1px var(--info-line) inset;font-family:var(--display);font-size:18px}
+.hy[data-page="pesquisa"] .hy-steps b{display:block;font-size:14.5px;color:var(--ink)}
+.hy[data-page="pesquisa"] .hy-steps span:not(.n){display:block;margin-top:2px;font-size:13.5px;color:var(--muted)}
+.hy[data-page="pesquisa"] .hy-steps li:nth-child(3) .n{background:#fff;color:var(--brand-700);box-shadow:0 0 0 1.5px var(--brand) inset}
+.hy[data-page="pesquisa"] .hy-interest-dlg .modal-head{align-items:flex-start}
+.hy[data-page="pesquisa"] .hy-dlg-sub{margin:6px 0 0;font-size:14px;color:var(--muted);max-width:560px}
+.hy[data-page="pesquisa"] .hy-interest-dlg .pb-form .foot{position:sticky;bottom:-22px;margin:0 -24px -22px;padding:14px 24px;background:var(--card-3);border-top:1px solid var(--line)}
+@media (max-width:639px){
+.hy[data-page="pesquisa"] .hy-interest-dlg .pb-form .foot{bottom:-18px;margin:0 -18px -18px;padding:12px 18px}
+}
+.hy[data-page="pesquisa"] .socials a.hy-soc-off{opacity:.55;cursor:default}
+.hy[data-page="pesquisa"] .socials a.hy-soc-off:hover{transform:none}
+.hy[data-page="pesquisa"] .hy-auth{--jakarta:'Plus Jakarta Sans',var(--text);display:flex;width:100%;max-width:896px;min-height:var(--minh,620px);margin:0 auto;overflow:hidden;border-radius:16px;background:#fff;
+  box-shadow:0 0 0 1px rgba(15,23,42,.05),0 20px 25px -5px rgba(15,23,42,.1),0 8px 10px -6px rgba(15,23,42,.1);font-family:var(--text);text-align:left}
+.hy[data-page="pesquisa"] .hy-auth-panel{position:relative;display:none;width:38%;flex-shrink:0;flex-direction:column;justify-content:space-between;padding:24px;overflow:hidden;
+  background:linear-gradient(135deg,#1d4ed8 0%,#1e40af 50%,#172554 100%)}
+@media (min-width:768px){
+.hy[data-page="pesquisa"] .hy-auth-panel{display:flex}
+}
+@media (max-width:767px){
+.hy[data-page="pesquisa"] .hy-auth{min-height:0}
+}
+.hy[data-page="pesquisa"] .hy-blob{position:absolute;width:256px;height:256px;border-radius:999px;filter:blur(64px);pointer-events:none}
+.hy[data-page="pesquisa"] .hy-blob.a{top:-64px;left:-64px;background:rgba(96,165,250,.3)}
+.hy[data-page="pesquisa"] .hy-blob.b{right:-64px;bottom:-64px;background:rgba(56,189,248,.2)}
+.hy[data-page="pesquisa"] .hy-auth-kicker{position:relative;margin:0;font-size:14px;font-weight:500;color:rgba(255,255,255,.7)}
+.hy[data-page="pesquisa"] .hy-auth-art{position:relative;display:grid;flex:1;place-items:center}
+.hy[data-page="pesquisa"] .hy-auth-art > *{grid-area:1/1}
+.hy[data-page="pesquisa"] .hy-auth-logo{position:relative;display:inline-flex;width:fit-content}
+.hy[data-page="pesquisa"] .hy-auth-logo img{height:44px;width:auto}
+@keyframes hyFloatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes hyFloatSat{0%,100%{transform:translate(var(--x),var(--y))}50%{transform:translate(var(--x),calc(var(--y) - 6px))}}
+@keyframes hyFloatCard{0%,100%{transform:translateX(var(--x)) rotate(var(--r))}50%{transform:translateX(var(--x)) rotate(var(--r)) translateY(-6px)}}
+.hy[data-page="pesquisa"] .hy-sat{display:flex;width:56px;height:56px;align-items:center;justify-content:center;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.15);color:#fff;
+  box-shadow:0 20px 25px -5px rgba(0,0,0,.15);backdrop-filter:blur(4px);transform:translate(var(--x),var(--y));animation:hyFloatSat 2.8s ease-in-out infinite;animation-delay:var(--d)}
+.hy[data-page="pesquisa"] .hy-sat svg{width:24px;height:24px}
+.hy[data-page="pesquisa"] .hy-glass{display:flex;width:144px;height:176px;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.1);box-shadow:0 25px 50px -12px rgba(0,0,0,.25);backdrop-filter:blur(4px);animation:hyFloatY 2.8s ease-in-out infinite;animation-delay:var(--d)}
+.hy[data-page="pesquisa"] .hy-glass-ico{display:flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:999px;background:rgba(255,255,255,.2);color:#fff}
+.hy[data-page="pesquisa"] .hy-glass-ico svg{width:24px;height:24px}
+.hy[data-page="pesquisa"] .hy-glass .ln,.hy[data-page="pesquisa"] .hy-cardface .ln{display:block;height:6px;border-radius:999px;background:rgba(255,255,255,.25)}
+.hy[data-page="pesquisa"] .hy-glass .ln.w60{background:rgba(255,255,255,.15)}
+.hy[data-page="pesquisa"] .ln.w80{width:80%}
+.hy[data-page="pesquisa"] .ln.w75{width:75%}
+.hy[data-page="pesquisa"] .ln.w66{width:66%}
+.hy[data-page="pesquisa"] .ln.w60{width:60%}
+.hy[data-page="pesquisa"] .ln.w50{width:50%}
+.hy[data-page="pesquisa"] .hy-cardface{display:flex;width:128px;height:176px;flex-direction:column;gap:12px;padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.1);
+  box-shadow:0 25px 50px -12px rgba(0,0,0,.25);backdrop-filter:blur(4px);transform:translateX(var(--x)) rotate(var(--r));animation:hyFloatCard 2.8s ease-in-out infinite;animation-delay:var(--d)}
+.hy[data-page="pesquisa"] .hy-cardface .ln.end{margin-top:auto;background:rgba(255,255,255,.15)}
+.hy[data-page="pesquisa"] .hy-cf-ico{display:flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:999px;color:#fff}
+.hy[data-page="pesquisa"] .hy-cf-ico svg{width:16px;height:16px}
+.hy[data-page="pesquisa"] .hy-cf-ico.brand{background:#3b82f6}
+.hy[data-page="pesquisa"] .hy-cf-ico.sky{background:#38bdf8}
+.hy[data-page="pesquisa"] .hy-cf-ico.brand2{background:#2563eb}
+@media (prefers-reduced-motion:reduce){
+.hy[data-page="pesquisa"] .hy-sat,.hy[data-page="pesquisa"] .hy-glass,.hy[data-page="pesquisa"] .hy-cardface{animation:none}
+}
+.hy[data-page="pesquisa"] .hy-auth-main{display:flex;width:100%;flex-direction:column;justify-content:center;padding:24px}
+@media (min-width:640px){
+.hy[data-page="pesquisa"] .hy-auth-main{padding:32px}
+}
+@media (min-width:768px){
+.hy[data-page="pesquisa"] .hy-auth-main{width:62%}
+}
+.hy[data-page="pesquisa"] .hy-auth-title{margin:0;font-family:var(--jakarta);font-size:24px;font-weight:700;line-height:1.33;color:#0f172a;text-transform:none;letter-spacing:normal}
+.hy[data-page="pesquisa"] .hy-auth-desc{margin:4px 0 0;font-size:14px;line-height:1.43;color:#475569}
+.hy[data-page="pesquisa"] .hy-auth-body{margin-top:24px}
+.hy[data-page="pesquisa"] .hy-form{display:flex;flex-direction:column;gap:16px}
+.hy[data-page="pesquisa"] .hy-form[hidden]{display:none}
+.hy[data-page="pesquisa"] .hy-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hy[data-page="pesquisa"] .hy-field label{font-size:14px;font-weight:500;line-height:1;color:#0f172a}
+.hy[data-page="pesquisa"] .hy-field-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hy[data-page="pesquisa"] .hy-opt{font-weight:400;color:#94a3b8}
+.hy[data-page="pesquisa"] .hy-input{width:100%;height:32px;min-width:0;padding:4px 10px;border:1px solid #e2e8f0;border-radius:8px;background:transparent;font:inherit;font-size:14px;color:#0f172a;transition:border-color .15s,box-shadow .15s;outline:none}
+.hy[data-page="pesquisa"] select.hy-input{background:#fff}
+.hy[data-page="pesquisa"] .hy-input::placeholder{color:#94a3b8}
+.hy[data-page="pesquisa"] .hy-input:focus-visible{border-color:#93c5fd;box-shadow:0 0 0 3px rgba(147,197,253,.5)}
+.hy[data-page="pesquisa"] .hy-input:user-invalid{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.2)}
+.hy[data-page="pesquisa"] .hy-link{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-weight:500;color:#2563eb;text-decoration:none}
+.hy[data-page="pesquisa"] .hy-link:hover{text-decoration:underline}
+.hy[data-page="pesquisa"] .hy-link.xs{font-size:12px}
+.hy[data-page="pesquisa"] .hy-link.sm{display:inline-flex;align-items:center;gap:4px;font-size:14px;text-align:left}
+.hy[data-page="pesquisa"] .hy-link.sm svg{width:16px;height:16px}
+.hy[data-page="pesquisa"] .hy-error{margin:0;font-size:14px;color:#dc2626}
+.hy[data-page="pesquisa"] .hy-error[hidden]{display:none}
+.hy[data-page="pesquisa"] .hy-auth-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid #f1f5f9}
+.hy[data-page="pesquisa"] .hy-auth-foot p{margin:0;font-size:14px;color:#475569}
+.hy[data-page="pesquisa"] .hy-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px 0 14px;border:1px solid transparent;border-radius:8px;background:#2563eb;color:#fff;
+  font:inherit;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background .15s,transform .05s}
+.hy[data-page="pesquisa"] .hy-btn:hover{background:rgba(37,99,235,.8)}
+.hy[data-page="pesquisa"] .hy-btn:active{transform:translateY(1px)}
+.hy[data-page="pesquisa"] .hy-btn:disabled{opacity:.5;pointer-events:none}
+.hy[data-page="pesquisa"] .hy-btn:focus-visible{outline:3px solid rgba(147,197,253,.6);outline-offset:1px}
+.hy[data-page="pesquisa"] .hy-btn svg{width:16px;height:16px}
+.hy[data-page="pesquisa"] .hy-btn.ghost{background:transparent;color:#0f172a;padding:0 12px}
+.hy[data-page="pesquisa"] .hy-btn.ghost:hover{background:#f1f5f9}
+.hy[data-page="pesquisa"] .hy-auth-note{margin:20px 0 0;font-size:14px;color:#475569}
+.hy[data-page="pesquisa"] .hy-fine{margin:12px 0 0;font-size:12px;color:#94a3b8}
+.hy[data-page="pesquisa"] .hy-ok{display:flex;gap:10px;margin-bottom:16px;padding:12px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5;font-size:14px;color:#065f46}
+.hy[data-page="pesquisa"] .hy-ok[hidden]{display:none}
+.hy[data-page="pesquisa"] .hy-ok p{margin:0}
+.hy[data-page="pesquisa"] .hy-ok svg{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+.hy[data-page="pesquisa"] .hy-steps-bar{display:flex;align-items:center;margin-bottom:20px}
+.hy[data-page="pesquisa"] .hy-steps-bar[hidden],.hy[data-page="pesquisa"] .hy-step-label[hidden],.hy[data-page="pesquisa"] .hy-summary[hidden]{display:none}
+.hy[data-page="pesquisa"] .hy-sb{display:flex;flex:1;align-items:center}
+.hy[data-page="pesquisa"] .hy-sb:last-child{flex:none}
+.hy[data-page="pesquisa"] .hy-sb-dot{display:flex;width:28px;height:28px;flex-shrink:0;align-items:center;justify-content:center;border-radius:999px;background:#f1f5f9;color:#94a3b8;font-size:12px;font-weight:600}
+.hy[data-page="pesquisa"] .hy-sb-dot.cur{background:transparent;border:2px solid #2563eb;color:#1d4ed8}
+.hy[data-page="pesquisa"] .hy-sb-dot.done{background:#2563eb;color:#fff}
+.hy[data-page="pesquisa"] .hy-sb-dot svg{width:14px;height:14px}
+.hy[data-page="pesquisa"] .hy-sb-bar{flex:1;height:2px;margin:0 8px;border-radius:999px;background:#f1f5f9}
+.hy[data-page="pesquisa"] .hy-sb-bar.done{background:#2563eb}
+.hy[data-page="pesquisa"] .hy-step-label{margin:0 0 16px;font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8}
+.hy[data-page="pesquisa"] .hy-step{display:flex;flex-direction:column;gap:16px}
+.hy[data-page="pesquisa"] .hy-step[hidden]{display:none}
+.hy[data-page="pesquisa"] .hy-grid2{display:grid;gap:16px}
+@media (min-width:640px){
+.hy[data-page="pesquisa"] .hy-grid2{grid-template-columns:1fr 1fr}
+}
+.hy[data-page="pesquisa"] .hy-grid-num{display:grid;grid-template-columns:1fr 6.5rem;gap:16px}
+.hy[data-page="pesquisa"] .hy-avatar{display:flex;flex-direction:column;align-items:center;gap:8px}
+.hy[data-page="pesquisa"] .hy-avatar p{margin:0;font-size:12px;color:#64748b}
+.hy[data-page="pesquisa"] .hy-avatar-ring{position:relative;width:96px;height:96px}
+.hy[data-page="pesquisa"] .hy-avatar-img{display:flex;width:100%;height:100%;align-items:center;justify-content:center;overflow:hidden;border-radius:999px;border:1px solid #e2e8f0;background:#f1f5f9;color:#94a3b8}
+.hy[data-page="pesquisa"] .hy-avatar-img svg{width:40px;height:40px}
+.hy[data-page="pesquisa"] .hy-avatar-img img{width:100%;height:100%;object-fit:cover}
+.hy[data-page="pesquisa"] .hy-avatar-btn{position:absolute;right:-4px;bottom:-4px;display:flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:999px;background:#2563eb;color:#fff;box-shadow:0 0 0 4px #fff;cursor:pointer}
+.hy[data-page="pesquisa"] .hy-avatar-btn:hover{background:#1d4ed8}
+.hy[data-page="pesquisa"] .hy-avatar-btn svg{width:16px;height:16px}
+.hy[data-page="pesquisa"] .hy-info{display:flex;gap:10px;padding:12px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;font-size:12.5px;line-height:1.5;color:#1e40af}
+.hy[data-page="pesquisa"] .hy-info p{margin:0}
+.hy[data-page="pesquisa"] .hy-info svg{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.hy[data-page="pesquisa"] .hy-pick{display:flex;flex-direction:column;gap:12px}
+.hy[data-page="pesquisa"] .hy-pick h3,.hy[data-page="pesquisa"] .hy-summary h3{margin:0;font-family:var(--text);font-size:14px;font-weight:600;line-height:1.4;color:#0f172a;text-transform:none;letter-spacing:normal}
+.hy[data-page="pesquisa"] .hy-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hy[data-page="pesquisa"] .hy-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #e2e8f0;border-radius:999px;background:#fff;font:inherit;font-size:14px;font-weight:500;color:#334155;cursor:pointer}
+.hy[data-page="pesquisa"] .hy-chip:hover{border-color:#cbd5e1}
+.hy[data-page="pesquisa"] .hy-chip.on{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.hy[data-page="pesquisa"] .hy-chip svg{width:14px;height:14px}
+.hy[data-page="pesquisa"] .hy-custom-game{display:flex;flex-direction:column;gap:8px}
+.hy[data-page="pesquisa"] .hy-custom-game[hidden]{display:none}
+.hy[data-page="pesquisa"] .hy-tags{display:flex;flex-wrap:wrap;gap:6px}
+.hy[data-page="pesquisa"] .hy-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 4px 2px 10px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:13px;font-weight:500}
+.hy[data-page="pesquisa"] .hy-tag button{display:flex;border:0;background:none;color:inherit;cursor:pointer;padding:2px}
+.hy[data-page="pesquisa"] .hy-tag svg{width:14px;height:14px}
+.hy[data-page="pesquisa"] .hy-store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:260px;overflow-y:auto;padding:2px}
+@media (min-width:640px){
+.hy[data-page="pesquisa"] .hy-store-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.hy[data-page="pesquisa"] .hy-store{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;font:inherit;text-align:center;cursor:pointer}
+.hy[data-page="pesquisa"] .hy-store:hover{border-color:#cbd5e1}
+.hy[data-page="pesquisa"] .hy-store.on{border-color:#2563eb;background:#eff6ff;box-shadow:0 0 0 2px #dbeafe}
+.hy[data-page="pesquisa"] .hy-store-check{position:absolute;top:6px;right:6px;display:flex;width:20px;height:20px;align-items:center;justify-content:center;border-radius:999px;background:#2563eb;color:#fff}
+.hy[data-page="pesquisa"] .hy-store-check svg{width:12px;height:12px}
+.hy[data-page="pesquisa"] .hy-store-logo{display:flex;width:40px;height:40px;align-items:center;justify-content:center;overflow:hidden;border-radius:8px}
+.hy[data-page="pesquisa"] .hy-store-logo.dk{background:#0f172a}
+.hy[data-page="pesquisa"] .hy-store-logo img{width:100%;height:100%;object-fit:contain;padding:3px}
+.hy[data-page="pesquisa"] .hy-store-name{font-size:12.5px;font-weight:600;line-height:1.25;color:#0f172a}
+.hy[data-page="pesquisa"] .hy-store-sub{font-size:11px;color:#64748b}
+.hy[data-page="pesquisa"] .hy-custom-stores{padding-top:12px;border-top:1px solid #f1f5f9}
+.hy[data-page="pesquisa"] #customStoresBox{display:flex;flex-direction:column;gap:12px}
+.hy[data-page="pesquisa"] #customStoresBox[hidden]{display:none}
+.hy[data-page="pesquisa"] .hy-sub{margin:0;font-size:14px;font-weight:500;color:#334155}
+.hy[data-page="pesquisa"] .hy-cs-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.hy[data-page="pesquisa"] .hy-cs-row .hy-grid2{flex:1;gap:8px}
+.hy[data-page="pesquisa"] .hy-icon-btn{display:flex;width:32px;height:32px;flex-shrink:0;align-items:center;justify-content:center;border:0;border-radius:8px;background:transparent;color:#475569;cursor:pointer}
+.hy[data-page="pesquisa"] .hy-icon-btn:hover{background:#f1f5f9}
+.hy[data-page="pesquisa"] .hy-icon-btn svg{width:16px;height:16px}
+.hy[data-page="pesquisa"] .hy-reqs{display:grid;gap:4px;margin:-6px 0 0;padding:0;list-style:none;font-size:12px;color:#94a3b8}
+@media (min-width:640px){
+.hy[data-page="pesquisa"] .hy-reqs{grid-template-columns:1fr 1fr}
+}
+.hy[data-page="pesquisa"] .hy-reqs li{display:flex;align-items:center;gap:6px}
+.hy[data-page="pesquisa"] .hy-reqs li.met{color:#059669}
+.hy[data-page="pesquisa"] .hy-reqs svg{width:14px;height:14px}
+.hy[data-page="pesquisa"] .hy-field-err{margin:0;font-size:12px;color:#dc2626}
+.hy[data-page="pesquisa"] .hy-field-err[hidden]{display:none}
+.hy[data-page="pesquisa"] .hy-summary{display:flex;flex-direction:column;gap:14px;font-size:14px;color:#334155}
+.hy[data-page="pesquisa"] .hy-sum-who{display:flex;align-items:center;gap:12px}
+.hy[data-page="pesquisa"] .hy-sum-av{display:flex;width:56px;height:56px;align-items:center;justify-content:center;overflow:hidden;border-radius:999px;background:#f1f5f9;color:#94a3b8}
+.hy[data-page="pesquisa"] .hy-sum-av img{width:100%;height:100%;object-fit:cover}
+.hy[data-page="pesquisa"] .hy-sum-av svg{width:24px;height:24px}
+.hy[data-page="pesquisa"] .hy-sum-who .nm{margin:0;font-weight:600;color:#0f172a}
+.hy[data-page="pesquisa"] .hy-sum-who .em{margin:0;font-size:13px;color:#64748b}
+.hy[data-page="pesquisa"] .hy-sum-block{padding:12px;border-radius:8px;background:#f8fafc}
+.hy[data-page="pesquisa"] .hy-sum-block .k{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#64748b}
+.hy[data-page="pesquisa"] .hy-sum-block p{margin:0}
+.hy[data-page="pesquisa"] .hy-sum-tags{display:flex;flex-wrap:wrap;gap:6px}
+.hy[data-page="pesquisa"] .hy-sum-tags > span{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid #e2e8f0;font-size:12.5px;font-weight:500;color:#334155}
+.hy[data-page="pesquisa"] .hy-sum-tags .lg{display:flex;width:20px;height:20px;overflow:hidden;border-radius:999px}
+.hy[data-page="pesquisa"] .hy-sum-tags .lg.dk{background:#0f172a}
+.hy[data-page="pesquisa"] .hy-sum-tags .lg img{width:100%;height:100%;object-fit:contain}
+.hy[data-page="pesquisa"] .hy-soon{max-width:720px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.hy[data-page="pesquisa"] .hy-soon h2{font-size:clamp(32px,4vw,48px)}
+.hy[data-page="pesquisa"] .hy-soon p{margin:0;color:var(--muted)}
+.hy[data-page="pesquisa"] .hy-soon-ico{display:flex;width:52px;height:52px;align-items:center;justify-content:center;border-radius:14px;background:var(--brand-50);color:var(--accent);box-shadow:0 0 0 1px var(--info-line) inset}
+.hy[data-page="pesquisa"] .hy-soon-ico svg{width:26px;height:26px}
+.hy[data-page="pesquisa"] .hy-soon .cluster{margin-top:8px}
+.hy[data-page="pesquisa"] .hy-olist{display:grid;gap:12px}
+.hy[data-page="pesquisa"] .hy-orow{display:grid;gap:12px;padding:18px 20px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;cursor:pointer;transition:box-shadow .2s,border-color .2s}
+.hy[data-page="pesquisa"] .hy-orow:hover{border-color:#cbd5e1;box-shadow:0 4px 6px -1px rgba(15,23,42,.08),0 2px 4px -2px rgba(15,23,42,.06)}
+.hy[data-page="pesquisa"] .hy-orow:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
+.hy[data-page="pesquisa"] .hy-orow-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hy[data-page="pesquisa"] .hy-route{display:flex;align-items:center;gap:4px;min-width:0}
+.hy[data-page="pesquisa"] .hy-lcs{display:flex}
+.hy[data-page="pesquisa"] .hy-lcs .hy-lc + .hy-lc{margin-left:-8px}
+.hy[data-page="pesquisa"] .hy-lc{display:flex;width:28px;height:28px;flex-shrink:0;align-items:center;justify-content:center;overflow:hidden;border-radius:999px;background:#fff;box-shadow:0 0 0 2px #fff}
+.hy[data-page="pesquisa"] .hy-lc.dk{background:#0f172a}
+.hy[data-page="pesquisa"] .hy-lc img{width:100%;height:100%;object-fit:contain}
+.hy[data-page="pesquisa"] .hy-route-arrow{width:16px;height:16px;margin:0 4px;color:#94a3b8}
+.hy[data-page="pesquisa"] .hy-orow-status{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.hy[data-page="pesquisa"] .hy-orow-status small{font-size:12px;color:#94a3b8}
+.hy[data-page="pesquisa"] .hy-badge{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.hy[data-page="pesquisa"] .hy-badge.brand{background:#2563eb;color:#fff}
+.hy[data-page="pesquisa"] .hy-badge.muted{background:#f1f5f9;color:#334155}
+.hy[data-page="pesquisa"] .hy-badge.danger{background:#fef2f2;color:#dc2626}
+.hy[data-page="pesquisa"] .hy-orow-mid{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:#475569}
+.hy[data-page="pesquisa"] .hy-code{color:#94a3b8;font-size:12.5px}
+.hy[data-page="pesquisa"] .hy-orow-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid #f1f5f9;font-size:14px;color:#475569}
+.hy[data-page="pesquisa"] .hy-orow-val{display:flex;align-items:center;gap:12px}
+.hy[data-page="pesquisa"] .hy-orow-val b{font-weight:600;color:#0f172a}
+.hy[data-page="pesquisa"] .hy-row-act{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:8px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:13px;font-weight:600;white-space:nowrap}
+.hy[data-page="pesquisa"] .hy-row-act:hover{background:#dbeafe}
+.hy[data-page="pesquisa"] .hy-row-act svg{width:15px;height:15px}
+@media (max-width:480px){
+.hy[data-page="pesquisa"] .hy-orow{padding:16px}
+.hy[data-page="pesquisa"] .hy-orow-foot{flex-wrap:wrap}
+.hy[data-page="pesquisa"] .hy-orow-val{gap:10px}
+}
+.hy[data-page="pesquisa"] .hy-av-photo{overflow:hidden;background:#f1f5f9}
+.hy[data-page="pesquisa"] .hy-av-photo img{width:100%;height:100%;object-fit:cover}
+.hy[data-page="pesquisa"] .hy-av-up{display:flex;align-items:center;gap:18px;padding:4px 0 6px}
+.hy[data-page="pesquisa"] .hy-av-txt b{display:block;font-size:14.5px;color:var(--ink)}
+.hy[data-page="pesquisa"] .hy-av-txt p{margin:2px 0 6px;font-size:13px;color:var(--muted)}
+.hy[data-page="pesquisa"] .hy-av-acts{display:flex;gap:14px;align-items:center}
+.hy[data-page="pesquisa"] .hy-link-danger{color:#dc2626}
+.hy[data-page="pesquisa"] label.hy-link{cursor:pointer}
+.hy[data-page="pesquisa"] .hy-credit-body{display:grid;gap:16px}
+.hy[data-page="pesquisa"] .hy-amts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
+.hy[data-page="pesquisa"] .hy-amt{height:44px;border-radius:12px;border:1px solid var(--line-2);background:#fff;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.hy[data-page="pesquisa"] .hy-amt:hover{border-color:var(--line-3)}
+.hy[data-page="pesquisa"] .hy-amt[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-50);color:var(--brand-800);box-shadow:0 0 0 1px var(--brand) inset}
+.hy[data-page="pesquisa"] .hy-pays{display:grid;gap:8px;margin-top:4px}
+@media (min-width:520px){
+.hy[data-page="pesquisa"] .hy-pays{grid-template-columns:1fr 1fr}
+}
+.hy[data-page="pesquisa"] .hy-pay{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line-2);border-radius:12px;background:#fff;cursor:pointer}
+.hy[data-page="pesquisa"] .hy-pay input{position:absolute;opacity:0;pointer-events:none}
+.hy[data-page="pesquisa"] .hy-pay .ic{display:flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:10px;background:var(--sunken);color:var(--accent)}
+.hy[data-page="pesquisa"] .hy-pay .ic svg{width:18px;height:18px}
+.hy[data-page="pesquisa"] .hy-pay b{display:block;font-size:14px;color:var(--ink)}
+.hy[data-page="pesquisa"] .hy-pay small{font-size:12px;color:var(--muted)}
+.hy[data-page="pesquisa"] .hy-pay:has(input:checked){border-color:var(--brand);background:var(--brand-50);box-shadow:0 0 0 1px var(--brand) inset}
+.hy[data-page="pesquisa"] .hy-pay:has(input:focus-visible){outline:3px solid rgba(37,99,235,.3);outline-offset:2px}
+.hy[data-page="pesquisa"] .hy-cr-sum{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;background:var(--sunken);box-shadow:0 0 0 1px var(--line) inset;font-size:14px;color:var(--muted)}
+.hy[data-page="pesquisa"] .hy-cr-sum b{font-family:var(--display);font-weight:400;font-size:24px;color:var(--ink)}
+.hy[data-page="pesquisa"] .side-who .avatar{display:grid;place-items:center;line-height:1;color:#fff;font-size:16px}
+.hy[data-page="pesquisa"] .hy-tl{margin-top:4px;padding-top:14px;border-top:1px solid var(--line)}
+.hy[data-page="pesquisa"] .hy-tl-toggle{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:12px;background:transparent;font:inherit;font-weight:600;font-size:14.5px;color:var(--brand-800);cursor:pointer;text-align:left}
+.hy[data-page="pesquisa"] .hy-tl-toggle:hover{background:var(--brand-50)}
+.hy[data-page="pesquisa"] .hy-tl-toggle:focus-visible{outline:3px solid rgba(37,99,235,.3);outline-offset:2px}
+.hy[data-page="pesquisa"] .hy-tl-toggle svg{width:18px;height:18px;flex-shrink:0}
+.hy[data-page="pesquisa"] .hy-tl-toggle span{flex:1}
+.hy[data-page="pesquisa"] .hy-tl-chev{transition:transform .2s}
+.hy[data-page="pesquisa"] .hy-tl-toggle[aria-expanded="true"] .hy-tl-chev{transform:rotate(180deg)}
+.hy[data-page="pesquisa"] .hy-tl-body{padding:12px 4px 2px}
+.hy[data-page="pesquisa"] .hy-tl-body[hidden]{display:none}

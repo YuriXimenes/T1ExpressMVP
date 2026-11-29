@@ -4,6 +4,8 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { usesSiteV2, type SiteV2Area } from "@/lib/site-v2/areas";
 import { anton } from "@/components/site-v2/fonts";
+import { HyFrame } from "@/components/site-v2/hy/frame";
+import { HY_READY, hyPageForPath } from "@/components/site-v2/hy/page-key";
 
 /**
  * Escolhe a moldura (cabeçalho + rodapé) pela área da página:
@@ -34,6 +36,16 @@ export function FrameSwitch({
       Pular para o conteúdo
     </a>
   );
+
+  // Tela já portada do protótipo: moldura .hy (cabeçalho, rodapé e CSS do protótipo).
+  const hyPage = forceV2 ? "404" : hyPageForPath(pathname);
+  if (v2 && hyPage && HY_READY.has(hyPage)) {
+    return (
+      <HyFrame page={hyPage} legal={areas.includes("legal")}>
+        {children}
+      </HyFrame>
+    );
+  }
 
   if (!v2) {
     return (
