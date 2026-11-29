@@ -8,7 +8,7 @@ const STEPS: [string | null, string][] = [
 ];
 
 /** T1P.flowSteps do protótipo: Montar · Conferir · Pagar (n = etapa atual, 1..3). */
-export function HyFlowSteps({ n }: { n: number }) {
+export function HyFlowSteps({ n, noBack = false }: { n: number; noBack?: boolean }) {
   return (
     <div className="flow-steps">
       <ol className="stepper" aria-label="Etapas do pedido">
@@ -23,13 +23,16 @@ export function HyFlowSteps({ n }: { n: number }) {
           );
           return (
             <li key={label} className={cls} aria-current={idx === n ? "step" : undefined}>
-              {idx < n && href ? (
+              {idx < n && href && !noBack ? (
                 <Link href={href}>
                   {inner}
                   <span className="sr"> (concluída, voltar)</span>
                 </Link>
               ) : (
-                inner
+                <>
+                  {inner}
+                  {idx < n && <span className="sr"> (concluída)</span>}
+                </>
               )}
             </li>
           );
