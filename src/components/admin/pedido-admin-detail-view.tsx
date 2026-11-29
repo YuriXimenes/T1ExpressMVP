@@ -14,6 +14,7 @@ import { CustodyCard } from "@/components/admin/pedidos/custody-card";
 import { LabelCard } from "@/components/admin/pedidos/label-card";
 import { OrderRoutesCard } from "@/components/admin/pedidos/order-routes-card";
 import { OrderOccurrencesCard } from "@/components/admin/pedidos/order-occurrences-card";
+import { RatingAdminCard } from "@/components/admin/pedidos/rating-admin-card";
 import { markAtCentral } from "@/lib/routes/api";
 import { useCatalog } from "@/lib/catalog/provider";
 import { getOrderStatusLabel } from "@/lib/order-helpers";
@@ -362,6 +363,7 @@ export function PedidoAdminDetailView({ orderId }: { orderId: string }) {
         </div>
 
         <div className="space-y-4">
+          {order.status === "completed" && <RatingAdminCard orderId={order.id} />}
           {handlingError && <p className="text-sm text-red-600">{handlingError}</p>}
           {handling && (
             <>

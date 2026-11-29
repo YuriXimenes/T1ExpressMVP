@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ArrowRight, CreditCard, KeyRound } from "lucide-react";
+import { ArrowRight, CreditCard, KeyRound, Star } from "lucide-react";
 import { useCatalog } from "@/lib/catalog/provider";
 import { computeTotalPaidBRL, getOrderStatusLabel } from "@/lib/order-helpers";
 import { brl } from "@/lib/site-v2/home-data";
@@ -48,7 +48,16 @@ function Logo({ store }: { store: FreightStore }) {
 }
 
 /** Cartão de pedido de Minha conta (layout novo). O cartão inteiro abre o pedido. */
-export function V2OrderCard({ order, onMarkCompleted }: { order: MockOrder; onMarkCompleted?: () => void }) {
+export function V2OrderCard({
+  order,
+  onMarkCompleted,
+  rating,
+}: {
+  order: MockOrder;
+  onMarkCompleted?: () => void;
+  /** Nota dada pelo cliente (null = ainda não avaliou; undefined = não carregado). */
+  rating?: number | null;
+}) {
   const router = useRouter();
   const { stores } = useCatalog();
   const origins = stores.filter((s) => order.originStoreIds.includes(s.id));
@@ -129,6 +138,18 @@ export function V2OrderCard({ order, onMarkCompleted }: { order: MockOrder; onMa
               confirmLabel="Concluir retirada"
               onConfirm={onMarkCompleted}
             />
+          )}
+          {order.status === "completed" && rating === null && (
+            <PillLink href={`/pedidos/${order.id}#avaliacao`} size="sm" variant="line">
+              <Star aria-hidden="true" />
+              Avaliar entrega
+            </PillLink>
+          )}
+          {order.status === "completed" && typeof rating === "number" && (
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-t1-muted">
+              <Star className="size-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
+              Sua nota: {rating}
+            </span>
           )}
           <b className="font-t1-display text-lg font-normal tracking-wide">
             {brl(pending ? order.amountDueBRL : computeTotalPaidBRL(order))}

@@ -16,6 +16,7 @@ Este arquivo é atualizado ao fim de cada fase.
 | F4 | Simular, Montar, Resumo, Pagamento, Pedido confirmado | `pedido` | 0028 | ✅ |
 | F5 | Detalhe do pedido, código de retirada, Precisa de ajuda?, Adicionar loja, cancelar | `pos-pedido` | 0029 | ✅ |
 | F6 | "Quem já usa" na Home, Privacidade, Termos, aviso de cookies, SEO (títulos, descrições, imagem de compartilhamento, sitemap) e acessibilidade | `legal` (Privacidade, Termos, aviso de cookies) | — | ✅ |
+| Opcionais | Montador com "tipo por item" (cada item escolhe carta, booster, deck box ou acessório) e avaliação do pedido (nota de 1 a 5 + comentário; admin › Avaliações) | `pedido`, `pos-pedido` (já existentes) | 0030 | ✅ |
 | F6b | Limpeza do código antigo | — | — | depois de 4 semanas em produção |
 
 ---
@@ -33,8 +34,9 @@ Aplicar **na ordem**, uma de cada vez, **antes** de publicar o código. Para cad
 | 1 | `0027_store_suggestion_fields.sql` | Campos novos da indicação de loja (Instagram/site, nome e e-mail de quem indicou) | `rollback/0027_down.sql` |
 | 2 | `0028_order_schedule.sql` | Data prevista pela regra seg/qua/sex (`pay_order`) | `rollback/0028_down.sql` |
 | 3 | `0029_customer_cancel.sql` | Cliente cancela até "Aguardando coleta" (motivo obrigatório; crédito volta; pedido pago gera reembolso "a pagar" em Despesas) | `rollback/0029_down.sql` |
+| 4 | `0030_order_ratings.sql` | Avaliação do pedido pelo cliente (tabela `order_ratings` e função `rate_order`); a equipe vê em admin › Avaliações | `rollback/0030_down.sql` (apaga as avaliações) |
 
-Depois de aplicar, confirme no admin, em **Sistema › Integrações**, que a versão do banco é igual à esperada (hoje `0029`).
+Depois de aplicar, confirme no admin, em **Sistema › Integrações**, que a versão do banco é igual à esperada (hoje `0030`).
 
 Todas as migrações só acrescentam. O site antigo continua funcionando com elas aplicadas, então aplicar antes não quebra nada.
 
@@ -80,6 +82,9 @@ Ao chegar em produção, o código novo **não muda nada sozinho**: sem a chave 
   - o total gravado é igual ao da tela;
   - a data prevista é igual à da tela (seg/qua/sex).
 - [ ] Detalhe do pedido, código de retirada (`/pedidos/[id]/retirada`), Precisa de ajuda? ("Prorrogar guarda" abre com a mensagem pronta) e Adicionar loja com a cobrança.
+- [ ] Montar com **tipo por item**: num mesmo pedido da loja, uma carta, um booster e um acessório. No Resumo e no detalhe os itens aparecem agrupados pelo número do pedido, com o tipo ao lado; em admin › Pedidos o pedido mostra um bloco por tipo, com o mesmo número.
+- [ ] Avaliação: num pedido de teste concluído, dar a nota e o comentário; conferir em admin › Gestão de pedidos › **Avaliações** (média, distribuição, filtro por ponto) e no detalhe do pedido no admin ("Avaliação do cliente"). Em Minha conta › Histórico aparece "Avaliar entrega" ou "Sua nota".
+- [ ] Perfis da equipe: quem tem "Pedidos › Ver" enxerga Avaliações; os demais não.
 - [ ] Cancelar um pedido de teste ainda "Aguardando coleta": aparece cancelado com o motivo; se pago, o reembolso aparece em admin › Financeiro › Despesas (marcar como pago ou cancelar depois).
 - [ ] O QR da etiqueta continua abrindo `/retirada/[token]` (tela da loja), que não mudou.
 - [ ] Admin › Plataforma › Indicadores: a simulação aparece com as etapas "continuou", "página do pedido" e "pedido".
@@ -112,10 +117,10 @@ Em geral não é preciso desfazer o banco: o site antigo funciona com as migraç
 - [ ] **Privacidade e Termos (rascunho pronto no staging):** os textos foram escritos a partir das regras que o sistema aplica hoje (preços, seguro, guarda, cancelamento, dados coletados). **Antes de ligar `legal` em produção:** revisão jurídica e completar razão social, CNPJ e o encarregado de dados (DPO). Textos em `src/components/site-v2/pages/privacidade-content.tsx` e `termos-content.tsx`.
 - [ ] **Contato do rodapé:** o telefone `0800 123 4567` e o e-mail `contato@t1express.com.br` (também citados nas páginas legais) parecem provisórios. Confirmar ou trocar em `src/lib/constants.ts`.
 - [ ] **Depoimentos da Home:** hoje são ilustrativos (sem aviso, por decisão de 2026-11-29). Trocar pelos reais em `src/lib/site-v2/testimonials.ts` (os autorizados na Pesquisa aparecem em admin › Pesquisa).
-- [ ] **"Tipo por item" no montador** (do protótipo): ficou de fora. O montador continua com o tipo por pedido. Decidir se entra numa etapa própria.
+- [x] **"Tipo por item" no montador:** feito no layout novo (sem mudança no banco). O montador do site atual continua com o tipo por pedido até a área `pedido` ser ligada.
 - [ ] **Pagamento "nada a pagar"** (crédito/cupom cobrem tudo): hoje só avisa; o cliente ainda confirma por Pix ou cartão.
 - [ ] **Newsletter do rodapé:** fora até haver uso real.
-- [ ] **Avaliação do pedido** (migração 0030, opcional): decidir se entra.
+- [x] **Avaliação do pedido** (0030): feita. Depois de algumas semanas, as avaliações boas podem virar os depoimentos reais da Home (pedir autorização ao cliente antes).
 - [ ] **Pagamento de verdade** (gateway) e **e-mail próprio** (SMTP): fora do plano, mas necessários antes de divulgar.
 
 ---

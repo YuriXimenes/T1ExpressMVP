@@ -15,7 +15,8 @@ import { brl, brlShort } from "@/lib/site-v2/home-data";
 import { cn } from "@/lib/utils";
 import type { PedidoGroup } from "@/lib/types/order";
 import type { PickupPartner } from "@/lib/types/pickup-partner";
-import { StoreOrderBuilder, makePedidoGroup, orderGroupTotal } from "@/components/sections/store-order-builder";
+import { makePedidoGroup, orderGroupTotal } from "@/components/sections/store-order-builder";
+import { ItemOrderBuilder } from "./item-builder";
 import { OrderImportDialog } from "@/components/sections/order-import-dialog";
 import { PageHero } from "@/components/site-v2/page-hero";
 import { PillButton, PillLink } from "@/components/site-v2/pill";
@@ -222,7 +223,9 @@ export function MontarV2() {
                   </div>
                 </div>
                 <div className="pt-4">
-                  <StoreOrderBuilder
+                  <ItemOrderBuilder
+                    key={current.id}
+                    idPrefix={`m-${current.id}`}
                     storeName={current.name}
                     groups={ordersByStore[current.id] ?? []}
                     onChange={(groups) => setOrders({ ...ordersByStore, [current.id]: groups })}

@@ -12,7 +12,7 @@ import type { MockOrder } from "@/lib/types/mock-order";
 import type { PedidoGroup } from "@/lib/types/order";
 import { OrderHandlingSection } from "@/components/sections/order-handling-section";
 import { OrderItemsBreakdown } from "@/components/sections/order-items-breakdown";
-import { StoreOrderBuilder } from "@/components/sections/store-order-builder";
+import { ItemOrderBuilder } from "@/components/site-v2/pedido/item-builder";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { V2Status } from "@/components/site-v2/badge";
 import { PillButton, PillLink } from "@/components/site-v2/pill";
@@ -20,6 +20,7 @@ import { V2Dialog, V2DialogClose, V2DialogContent } from "@/components/site-v2/d
 import { orderTone } from "@/components/site-v2/conta/order-card";
 import { StoreLogo } from "@/components/site-v2/pedido/montar-v2";
 import { OrderPage, canChangeOrder, cardCls, statusTitle } from "./shared";
+import { RatingCard } from "./rating-card";
 
 const STEPS = [{ id: "pagamento", label: "Aguardando pagamento" }, ...DELIVERY_STAGES];
 
@@ -293,6 +294,7 @@ export function DetalheV2({ orderId }: { orderId: string }) {
                     markCompleted(order.id).catch((err) => setActionError(errMsg(err)));
                   }}
                 />
+                {order.status === "completed" && <RatingCard orderId={order.id} />}
                 <OrderHandlingSection order={order} />
 
                 <section className={cardCls} aria-labelledby="valoresTitle">
@@ -360,6 +362,7 @@ export function DetalheV2({ orderId }: { orderId: string }) {
               <div className="min-w-0">
                 <h2 className="mb-3 font-t1-display text-2xl uppercase">Itens</h2>
                 <OrderItemsBreakdown
+                  byOrder
                   originPartners={originPartners}
                   ordersByStore={order.ordersByStore}
                   renderStoreFooter={
@@ -368,7 +371,7 @@ export function DetalheV2({ orderId }: { orderId: string }) {
                           addingStoreId === partner.id ? (
                             <div className="space-y-3">
                               <p className="text-sm font-medium">Novo pedido em {partner.name}</p>
-                              <StoreOrderBuilder groups={draftGroups} onChange={setDraftGroups} />
+                              <ItemOrderBuilder groups={draftGroups} onChange={setDraftGroups} idPrefix={`add-${partner.id}`} />
                               <div className="flex gap-2">
                                 <PillButton size="sm" onClick={() => void save()} disabled={saving}>
                                   {saving ? "Salvando..." : "Salvar"}

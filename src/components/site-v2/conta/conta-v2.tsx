@@ -22,6 +22,7 @@ import { useCatalog } from "@/lib/catalog/provider";
 import { initials } from "@/lib/initials";
 import { BASE_INSURANCE_COVERAGE_BRL } from "@/lib/insurance";
 import { fetchMyCredit, type CreditStatement } from "@/lib/orders/api";
+import { fetchMyRatings } from "@/lib/orders/rating";
 import { OrderError, useOrders } from "@/lib/orders/store";
 import { brl, brlShort, typicalGuardDays } from "@/lib/site-v2/home-data";
 import { cn } from "@/lib/utils";
@@ -65,6 +66,9 @@ export function ContaV2() {
   const [hist, setHist] = useState<HistFilter>("todos");
   const [credit, setCredit] = useState<CreditStatement | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  // Notas já dadas (0030): no histórico, "Avaliar entrega" ou "Sua nota". Sem a tabela, não mostra nada.
+  const [ratings, setRatings] = useState<Record<string, number> | null>(null);
+  const completedCount = orders.filter((o) => o.status === "completed").length;
 
   useEffect(() => {
     if (isReady && !isLoggedIn) router.replace("/login?next=%2Fconta");
@@ -86,6 +90,19 @@ export function ContaV2() {
         .catch(() => setCredit(null));
     });
   }, [isLoggedIn]);
+
+  useEffect(() => {
+    if (!isLoggedIn || completedCount === 0) return;
+    let off = false;
+    queueMicrotask(() => {
+      fetchMyRatings()
+        .then((r) => !off && setRatings(r))
+        .catch(() => !off && setRatings(null));
+    });
+    return () => {
+      off = true;
+    };
+  }, [isLoggedIn, completedCount]);
 
   if (!isLoggedIn || !user) return null;
 
@@ -327,7 +344,7 @@ export function ContaV2() {
                     ) : (
                       <div className="grid gap-3">
                         {historyShown.map((o) => (
-                          <V2OrderCard key={o.id} order={o} />
+                          <V2OrderCard key={o.id} order={o} rating={ratings ? (ratings[o.id] ?? null) : undefined} />
                         ))}
                       </div>
                     ))}

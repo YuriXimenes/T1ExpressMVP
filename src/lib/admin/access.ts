@@ -51,7 +51,12 @@ export const STAFF_AREAS: {
     id: "pedidos",
     label: "Pedidos, Histórico e Atividades",
     group: "Gestão de pedidos",
-    hrefs: ["/admin/pedidos", "/admin/pedidos/historico", "/admin/pedidos/atividades"],
+    hrefs: [
+      "/admin/pedidos",
+      "/admin/pedidos/historico",
+      "/admin/pedidos/atividades",
+      "/admin/pedidos/avaliacoes",
+    ],
   },
   { id: "chamados", label: "Chamados de suporte", group: "Gestão de pedidos", hrefs: [] },
   {

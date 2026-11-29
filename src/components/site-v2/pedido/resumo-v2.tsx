@@ -197,6 +197,7 @@ export function ResumoV2() {
               </span>
             </div>
             <OrderItemsBreakdown
+                  byOrder
               originPartners={originPartners}
               ordersByStore={ordersByStore}
               renderStoreFooter={() => (

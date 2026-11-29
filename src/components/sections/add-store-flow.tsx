@@ -29,10 +29,17 @@ export function AddStoreFlow({
   order,
   newStoreIds,
   onCancel,
+  Builder = StoreOrderBuilder,
 }: {
   order: MockOrder;
   newStoreIds: string[];
   onCancel: () => void;
+  /** Montador de itens (padrão: o atual). O layout novo passa o de "tipo por item". */
+  Builder?: (props: {
+    storeName?: string;
+    groups: PedidoGroup[];
+    onChange: (groups: PedidoGroup[]) => void;
+  }) => React.ReactNode;
 }) {
   const router = useRouter();
   const { addStore } = useOrders();
@@ -224,7 +231,7 @@ export function AddStoreFlow({
               <h2 className="font-semibold text-slate-900">{partner.name}</h2>
             </div>
 
-            <StoreOrderBuilder
+            <Builder
               storeName={partner.name}
               groups={draftOrdersByStore[partner.id] ?? []}
               onChange={(groups) =>

@@ -7,6 +7,7 @@ import { brl } from "@/lib/site-v2/home-data";
 import { cn } from "@/lib/utils";
 import type { MockOrder } from "@/lib/types/mock-order";
 import { AddStoreFlow } from "@/components/sections/add-store-flow";
+import { ItemOrderBuilder } from "@/components/site-v2/pedido/item-builder";
 import { PillButton, PillLink } from "@/components/site-v2/pill";
 import { StoreLogo } from "@/components/site-v2/pedido/montar-v2";
 import { BackToOrder, OrderPage, canChangeOrder, cardCls } from "./shared";
@@ -40,7 +41,7 @@ function Adicionar({ order }: { order: MockOrder }) {
     return (
       <div className="mx-auto max-w-4xl">
         <div className={cardCls}>
-          <AddStoreFlow order={order} newStoreIds={picked} onCancel={() => setStep("escolher")} />
+          <AddStoreFlow order={order} newStoreIds={picked} onCancel={() => setStep("escolher")} Builder={ItemOrderBuilder} />
         </div>
       </div>
     );

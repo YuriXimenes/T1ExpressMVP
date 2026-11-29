@@ -38,6 +38,7 @@ export function PriceQuantityFields({
             min={0}
             step="0.01"
             placeholder="0,00"
+            aria-label={priceMode === "total" ? "Preço total" : "Preço por unidade"}
             value={price || ""}
             onChange={(event) => onPriceChange(Number(event.target.value) || 0)}
             className="pl-8"
@@ -47,6 +48,7 @@ export function PriceQuantityFields({
           type="number"
           min={1}
           placeholder="Quantidade"
+          aria-label="Quantidade"
           value={quantity || ""}
           onChange={(event) => {
             const raw = event.target.value;

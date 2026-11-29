@@ -24,7 +24,7 @@ import type { GameTag } from "@/lib/types/signup";
 /** Erro com mensagem pronta para mostrar ao usuário. */
 export class OrderError extends Error {}
 
-function friendlyOrderError(error: { message?: string; code?: string }): OrderError {
+export function friendlyOrderError(error: { message?: string; code?: string }): OrderError {
   // As funções do banco levantam P0001 com texto já em português e seguro para exibir.
   if (error.code === "P0001" && error.message) return new OrderError(error.message);
   const message = (error.message ?? "").toLowerCase();

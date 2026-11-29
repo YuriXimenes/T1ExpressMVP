@@ -20,6 +20,7 @@ import {
   Scale,
   ShieldAlert,
   ShieldCheck,
+  Star,
   Store,
   Tag,
   TriangleAlert,
@@ -71,6 +72,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { href: "/admin/pedidos/veiculos", label: "Veículos e combustível", icon: Car },
       { href: "/admin/pedidos/pontos", label: "Pontos de retirada", icon: MapPin },
       { href: "/admin/pedidos/ocorrencias", label: "Ocorrências", icon: TriangleAlert },
+      { href: "/admin/pedidos/avaliacoes", label: "Avaliações", icon: Star },
     ],
   },
   {
