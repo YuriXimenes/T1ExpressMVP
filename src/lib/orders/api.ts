@@ -358,7 +358,9 @@ type OrderRpcName =
     >
   // Funções da 0023, ainda fora dos tipos gerados.
   | "check_coupon"
-  | "my_credit";
+  | "my_credit"
+  // 0029 (layout novo): o cliente cancela até "Aguardando coleta".
+  | "customer_cancel_order";
 
 async function rpc<T>(name: OrderRpcName, args: Record<string, unknown>): Promise<T> {
   // O formato de `args` varia por função e já é garantido pelos tipos de
@@ -412,6 +414,11 @@ export function createOrder(input: CreateOrderInput): Promise<string> {
 /** Pagamento SIMULADO: só registra o método escolhido (nunca dados de cartão). */
 export async function payOrder(orderId: string, method: PaymentMethod) {
   await rpc<void>("pay_order", { p_order: orderId, p_method: method });
+}
+
+/** O cliente cancela o pedido (0029): o banco confere a regra e devolve crédito/gera reembolso. */
+export async function cancelOrder(orderId: string, reason: string) {
+  await rpc<void>("customer_cancel_order", { p_order: orderId, p_reason: reason });
 }
 
 export async function completeOrder(orderId: string) {

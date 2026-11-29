@@ -56,7 +56,10 @@ export function CustomerOccurrencesCard({
   acceptsReports,
   tickets,
   onSendTicket,
+  prefill,
 }: {
+  /** Abre o formulário já preenchido (ex.: "Prorrogar guarda" → assunto Dúvida + mensagem pronta). */
+  prefill?: { typeName: string; subject: string; message: string };
   orderId: string;
   /** Pedido pago ou concluído (o banco só aceita ocorrência nesses casos). */
   acceptsReports: boolean;
@@ -90,7 +93,20 @@ export function CustomerOccurrencesCard({
     queueMicrotask(() => {
       void load();
       void fetchOccurrenceTypes("customer")
-        .then(setTypes)
+        .then((list) => {
+          setTypes(list);
+          if (!prefill) return;
+          const t = list.find((x) => x.name === prefill.typeName);
+          if (acceptsReports && t) {
+            setReporting(true);
+            setTypeId(t.id);
+            setDescription(prefill.message);
+          } else {
+            setTicketOpen(true);
+            setTicketSubject(prefill.subject);
+            setTicketMessage(prefill.message);
+          }
+        })
         .catch(() => setTypes([]));
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps

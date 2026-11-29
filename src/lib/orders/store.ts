@@ -168,6 +168,11 @@ export function useOrders() {
     [],
   );
 
+  const cancel = useCallback(
+    (orderId: string, reason: string) => mutate(() => api.cancelOrder(orderId, reason)),
+    [],
+  );
+
   const addTicket = useCallback(
     (orderId: string, subject: string, message: string) =>
       mutate(() => api.createSupportTicket(orderId, subject, message)),
@@ -188,5 +193,6 @@ export function useOrders() {
     resolveCharge,
     addGroupsToStore,
     addTicket,
+    cancel,
   };
 }

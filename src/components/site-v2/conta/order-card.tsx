@@ -112,7 +112,7 @@ export function V2OrderCard({ order, onMarkCompleted }: { order: MockOrder; onMa
             </PillLink>
           )}
           {available && (
-            <PillLink href={`/pedidos/${order.id}`} size="sm" variant="line">
+            <PillLink href={`/pedidos/${order.id}/retirada`} size="sm" variant="line">
               <KeyRound aria-hidden="true" />
               Ver código
             </PillLink>
