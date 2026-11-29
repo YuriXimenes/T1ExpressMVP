@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/shared/container";
 import { InteractiveGridBackground } from "@/components/shared/interactive-grid-background";
 import { ContaView } from "@/components/sections/conta-view";
-import { ContaV2 } from "@/components/site-v2/conta/conta-v2";
+import { ContaHy } from "@/components/site-v2/hy/conta";
 import { isSiteV2Enabled } from "@/lib/site-v2/server";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContaPage() {
   // Layout novo só quando a área "conta" está ligada em SITE_V2_AREAS.
-  if (isSiteV2Enabled("conta")) return <ContaV2 />;
+  if (isSiteV2Enabled("conta")) return <ContaHy />;
 
   return (
     <section className="relative flex flex-1 flex-col overflow-hidden bg-slate-50 py-12 md:py-16">
