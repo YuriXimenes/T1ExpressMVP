@@ -17,6 +17,7 @@ Este arquivo é atualizado ao fim de cada fase.
 | F5 | Detalhe do pedido, código de retirada, Precisa de ajuda?, Adicionar loja, cancelar | `pos-pedido` | 0029 | ✅ |
 | F6 | "Quem já usa" na Home, Privacidade, Termos, aviso de cookies, SEO (títulos, descrições, imagem de compartilhamento, sitemap) e acessibilidade | `legal` (Privacidade, Termos, aviso de cookies) | — | ✅ |
 | Opcionais | Montador com "tipo por item" (cada item escolhe carta, booster, deck box ou acessório) e avaliação do pedido (nota de 1 a 5 + comentário; admin › Avaliações) | `pedido`, `pos-pedido` (já existentes) | 0030 | ✅ |
+| Port fiel | Todas as telas acima refeitas para ficarem **iguais** ao protótipo híbrido (mesmo HTML e CSS do protótipo, com os dados e as regras reais), no computador e no celular. Pop-up "Quero ser um Ponto T1" do protótipo; resumo de privacidade em Segurança; "Avise-me" do rodapé grava os e-mails (admin › Formulários › Newsletter) | as mesmas áreas (nenhuma nova) | 0031 | ✅ |
 | F6b | Limpeza do código antigo | — | — | depois de 4 semanas em produção |
 
 ---
@@ -35,8 +36,9 @@ Aplicar **na ordem**, uma de cada vez, **antes** de publicar o código. Para cad
 | 2 | `0028_order_schedule.sql` | Data prevista pela regra seg/qua/sex (`pay_order`) | `rollback/0028_down.sql` |
 | 3 | `0029_customer_cancel.sql` | Cliente cancela até "Aguardando coleta" (motivo obrigatório; crédito volta; pedido pago gera reembolso "a pagar" em Despesas) | `rollback/0029_down.sql` |
 | 4 | `0030_order_ratings.sql` | Avaliação do pedido pelo cliente (tabela `order_ratings` e função `rate_order`); a equipe vê em admin › Avaliações | `rollback/0030_down.sql` (apaga as avaliações) |
+| 5 | `0031_newsletter.sql` | "Avise-me" do rodapé (tabela `newsletter_signups` e função `subscribe_newsletter`); a equipe vê em admin › Formulários › Newsletter | `rollback/0031_down.sql` (apaga os inscritos) |
 
-Depois de aplicar, confirme no admin, em **Sistema › Integrações**, que a versão do banco é igual à esperada (hoje `0030`).
+Depois de aplicar, confirme no admin, em **Sistema › Integrações**, que a versão do banco é igual à esperada (hoje `0031`).
 
 Todas as migrações só acrescentam. O site antigo continua funcionando com elas aplicadas, então aplicar antes não quebra nada.
 
@@ -63,7 +65,7 @@ Ao chegar em produção, o código novo **não muda nada sozinho**: sem a chave 
 
 - [ ] Criar a variável **`SITE_V2_AREAS`** no ambiente **Production**.
   - Por partes (recomendado): `home,pontos,para-lojas,seguranca,sobre` → observar → acrescentar `acesso,conta` → observar → acrescentar `pedido` → observar → acrescentar `pos-pedido`.
-  - `legal` **só depois da revisão dos textos** de Privacidade e Termos (ver seção 8). Sem ela, `/privacidade` e `/termos` dão 404 e o aviso de cookies não aparece.
+  - `legal` **só depois da revisão dos textos** de Privacidade e Termos (ver seção 8). Sem ela, `/privacidade` e `/termos` dão 404 e os links do rodapé levam ao resumo em Segurança (`/seguranca#privacidade`, `#termos`, `#cookies`).
   - De uma vez: `todas`.
 - [ ] **Redeploy** depois de cada mudança da variável (ela é lida na hora do build).
 - [ ] (Opcional) Se houver domínio próprio, criar `NEXT_PUBLIC_SITE_URL=https://seu-dominio` em Production. Sem ela, links de compartilhamento, sitemap e canonical usam `t1-express-mvp.vercel.app`.
@@ -75,6 +77,9 @@ Ao chegar em produção, o código novo **não muda nada sozinho**: sem a chave 
 
 - [ ] Home: números (lojas, preços, "Até Nx") batem com o admin; mapa dos pontos aparece.
 - [ ] Indique uma loja: enviar uma indicação de teste e conferir em admin › Formulários (com Instagram, nome e e-mail). Depois marcar como contatada.
+- [ ] Para lojas › "Quero ser parceiro": o pop-up abre, mostra os erros ao enviar vazio e, preenchido, aparece em admin › Formulários › "Quero ser um Ponto T1" (One Piece e Digimon entram como "Outro" com o nome).
+- [ ] Rodapé › "Avise-me": deixar um e-mail de teste e conferir em admin › Formulários › Newsletter.
+- [ ] Pesquisa (`/pesquisa`, com um cliente que já fez pedido): as etapas aparecem com as opções do protótipo; ao concluir, as respostas aparecem em admin › Pesquisa.
 - [ ] Mudar um preço no admin › Preços › "Atualizar no site" → Home, Segurança e Simular mostram o valor novo.
 - [ ] Entrar, sair, criar conta, esqueci a senha (o link do e-mail abre "Nova senha").
 - [ ] Minha conta: 4 abas, extrato de crédito, configurações salvando.
@@ -92,7 +97,7 @@ Ao chegar em produção, o código novo **não muda nada sozinho**: sem a chave 
 - [ ] Home: seção "Quem já usa" com os logos e os números certos.
 - [ ] Compartilhar o link da Home no WhatsApp: aparece a imagem azul da T1 (pode levar alguns minutos por causa do cache do WhatsApp).
 - [ ] `/robots.txt` libera o site, bloqueia `/admin`, `/loja`, `/entregador` e aponta o sitemap; `/sitemap.xml` lista as páginas públicas.
-- [ ] Com `legal` ligada: `/privacidade`, `/termos`, links no rodapé e o aviso de cookies (some depois de "Entendi").
+- [ ] Com `legal` ligada: `/privacidade` e `/termos` abrem e os links do rodapé apontam para elas. (O aviso de cookies saiu no port fiel: o protótipo não tem, e o site só usa o armazenamento essencial.)
 - [ ] Sistema interno, área da loja e área do entregador continuam iguais.
 
 ---
@@ -118,9 +123,17 @@ Em geral não é preciso desfazer o banco: o site antigo funciona com as migraç
 - [ ] **Contato do rodapé:** o telefone `0800 123 4567` e o e-mail `contato@t1express.com.br` (também citados nas páginas legais) parecem provisórios. Confirmar ou trocar em `src/lib/constants.ts`.
 - [ ] **Depoimentos da Home:** hoje são ilustrativos (sem aviso, por decisão de 2026-11-29). Trocar pelos reais em `src/lib/site-v2/testimonials.ts` (os autorizados na Pesquisa aparecem em admin › Pesquisa).
 - [x] **"Tipo por item" no montador:** feito no layout novo (sem mudança no banco). O montador do site atual continua com o tipo por pedido até a área `pedido` ser ligada.
-- [ ] **Pagamento "nada a pagar"** (crédito/cupom cobrem tudo): hoje só avisa; o cliente ainda confirma por Pix ou cartão.
-- [ ] **Newsletter do rodapé:** fora até haver uso real.
+- [x] **Pagamento "nada a pagar"** (crédito/cupom cobrem tudo): a tela de pagamento mostra "Nada a pagar" e confirma o pedido direto.
+- [x] **Newsletter do rodapé:** o "Avise-me" grava os e-mails (0031); lista em admin › Formulários › Newsletter, com botão para copiar todos.
 - [x] **Avaliação do pedido** (0030): feita. Depois de algumas semanas, as avaliações boas podem virar os depoimentos reais da Home (pedir autorização ao cliente antes).
+- [ ] **Diferenças do port fiel que dependem de decisão** (o resto é igual ao protótipo):
+  - "Adicionar crédito" em Minha conta não entrou: sem pagamento de verdade, daria crédito de graça.
+  - As chaves de aviso por WhatsApp/e-mail em Configurações não entraram: o sistema ainda não manda esses avisos. Pelo mesmo motivo, o texto "Avisamos por e-mail e WhatsApp a cada etapa" (protótipo) ainda não é verdade: trocar o texto ou ligar os avisos.
+  - O cliente não encerra a ocorrência (o banco só deixa a equipe encerrar).
+  - A cobrança de loja adicionada depois é paga na tela de Pagamento, não num pop-up.
+  - A Pesquisa usa as perguntas reais (8 minutos), das quais o admin › Pesquisa depende; o visual é o do protótipo.
+  - A busca de CEP em Configurações usa o ViaCEP de verdade.
+  - Ficaram de fora os itens só de teste do protótipo (faixa "Protótipo", cupons e cartões de teste, botão "Avançar etapa").
 - [ ] **Pagamento de verdade** (gateway) e **e-mail próprio** (SMTP): fora do plano, mas necessários antes de divulgar.
 
 ---
