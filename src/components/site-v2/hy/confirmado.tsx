@@ -193,7 +193,7 @@ export function ConfirmadoHy({ orderId }: { orderId: string }) {
               <h2 className="card-title" id="tlTitle">
                 Próximos passos
               </h2>
-              <p className="small muted mt-4 mb-24">Avisamos por e-mail e WhatsApp a cada etapa.</p>
+              <p className="small muted mt-4 mb-24">Acompanhe cada etapa em Minha conta.</p>
               <ol className="timeline">
                 {STAGES.map((s, i) => {
                   const cls = cancelled ? (i === 0 ? "done" : "todo") : i < cur ? "done" : i === cur ? "current" : "todo";

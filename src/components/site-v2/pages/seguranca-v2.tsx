@@ -175,7 +175,7 @@ export function SegurancaV2({ pricing, guardDays, legal = false }: { pricing: Pr
           </div>
           <div className="sg-phone" aria-label="Exemplo de código de retirada no pedido">
             <span className="status status--disponivel_retirada"><i></i>Disponível para retirada</span>
-            <p className="small muted">Pedido T1-48217 · exemplo</p>
+            <p className="small muted">Pedido #4F2A9C17 · exemplo</p>
             <div className="digits" aria-label="Código de exemplo: 4 8 2 9 1 6"><span>4</span><span>8</span><span>2</span><span>9</span><span>1</span><span>6</span></div>
             <HoldUntil days={guardDays} />
           </div>

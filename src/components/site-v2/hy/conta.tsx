@@ -503,7 +503,7 @@ function CreditPanel({ credit }: { credit: CreditStatement | null }) {
           <p className="mt-12" style={{ color: "#fff", fontSize: "14px" }}>
             {bal > 0
               ? "Na tela de resumo do pedido, ligue “Usar crédito” para abater do total."
-              : "Sem saldo no momento. Você ganha crédito quando um pedido pago é cancelado ou quando a equipe resolve uma ocorrência com reembolso."}
+              : "Sem saldo no momento. O crédito entra quando um pedido cancelado tinha crédito usado (ele volta) ou quando a equipe resolve uma ocorrência com crédito."}
           </p>
         </div>
         <div className="card-sunken" style={{ padding: "20px" }}>
@@ -512,7 +512,7 @@ function CreditPanel({ credit }: { credit: CreditStatement | null }) {
             <li>
               <CirclePlus aria-hidden="true" />
               <span>
-                <b className="ink">Entra</b> quando um pedido pago é cancelado (o crédito usado volta) ou quando uma ocorrência é resolvida com crédito.
+                <b className="ink">Entra</b> quando um pedido é cancelado (o crédito usado nele volta) ou quando uma ocorrência é resolvida com crédito.
               </span>
             </li>
             <li>
@@ -732,7 +732,7 @@ function Settings_() {
     <>
       <div className="panel-head">
         <h2>Configurações</h2>
-        <p>Seus dados ajudam a T1 a sugerir pontos de retirada e lojas. O e-mail é o seu login.</p>
+        <p>Seus dados ajudam a T1 a planejar novos pontos de retirada e parcerias. O e-mail é o seu login.</p>
       </div>
       <form id="settingsForm" className="settings" noValidate onSubmit={(e) => void save(e)}>
         <fieldset className="fs card-sunken" style={{ padding: "18px" }}>
@@ -829,7 +829,7 @@ function Settings_() {
           <h3 className="fs-title" aria-hidden="true">
             Endereço
           </h3>
-          <p className="fs-sub">Usamos para sugerir o ponto de retirada mais perto de você.</p>
+          <p className="fs-sub">Ajuda a T1 a planejar pontos de retirada perto de você.</p>
           <div className="form-row">
             <div className={fe("cep")} id="f-cep">
               <label htmlFor="s-cep">CEP</label>

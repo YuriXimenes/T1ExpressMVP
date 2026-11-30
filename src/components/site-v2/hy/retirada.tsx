@@ -205,7 +205,7 @@ export function RetiradaHy({ orderId }: { orderId: string }) {
               </li>
               <li>
                 <span>
-                  <b>Mostre o código de 6 dígitos</b>O atendente confere o código (ou lê o QR) no sistema da T1.
+                  <b>Mostre o código de 6 dígitos</b>O atendente confere o código no sistema da T1.
                 </span>
               </li>
               <li>

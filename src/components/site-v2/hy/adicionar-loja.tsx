@@ -568,7 +568,7 @@ export function AdicionarLojaHy({ orderId }: { orderId: string }) {
                 <div className="kv mt-16">
                   <div>
                     <span className="k">
-                      {chosen.length} loja(s) × {brl(FEE)}
+                      {FEE > 0 ? `${chosen.length} ${chosen.length === 1 ? "loja" : "lojas"} × ${brl(FEE)}` : `${chosen.length} ${chosen.length === 1 ? "loja nova" : "lojas novas"} · sem custo adicional`}
                     </span>
                     <span className="v">{brl(fee)}</span>
                   </div>

@@ -4,6 +4,8 @@ Tudo o que é preciso fazer **no dia de levar o layout novo do staging para prod
 
 Este arquivo é atualizado ao fim de cada fase.
 
+A lista completa do que falta (inclusive o que não é do dia da troca, como pagamento de verdade e "Adicionar crédito") está em [`O-QUE-FALTA-FAZER.md`](O-QUE-FALTA-FAZER.md).
+
 ---
 
 ## 1. Situação das fases
@@ -128,7 +130,8 @@ Em geral não é preciso desfazer o banco: o site antigo funciona com as migraç
 - [x] **Avaliação do pedido** (0030): feita. Depois de algumas semanas, as avaliações boas podem virar os depoimentos reais da Home (pedir autorização ao cliente antes).
 - [ ] **Diferenças do port fiel que dependem de decisão** (o resto é igual ao protótipo):
   - "Adicionar crédito" em Minha conta não entrou: sem pagamento de verdade, daria crédito de graça.
-  - As chaves de aviso por WhatsApp/e-mail em Configurações não entraram: o sistema ainda não manda esses avisos. Pelo mesmo motivo, o texto "Avisamos por e-mail e WhatsApp a cada etapa" (protótipo) ainda não é verdade: trocar o texto ou ligar os avisos.
+  - As chaves de aviso por WhatsApp/e-mail em Configurações não entraram: o sistema ainda não manda esses avisos (as frases do protótipo que prometiam aviso foram trocadas por "Acompanhe cada etapa").
+  - A tela de retirada mostra um QR ilustrativo, como no protótipo: tirar ou fazer um QR real (ver `O-QUE-FALTA-FAZER.md`, item 4.5).
   - O cliente não encerra a ocorrência (o banco só deixa a equipe encerrar).
   - A cobrança de loja adicionada depois é paga na tela de Pagamento, não num pop-up.
   - A Pesquisa usa as perguntas reais (8 minutos), das quais o admin › Pesquisa depende; o visual é o do protótipo.

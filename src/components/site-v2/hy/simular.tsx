@@ -996,7 +996,7 @@ function ResultView({
         <div className="cmp">
           <div className="cmp-h">
             <h3>Comparado ao mercado</h3>
-            <span>mesma rota · valores de referência ilustrativos</span>
+            <span>mesma rota · estimativas de mercado</span>
           </div>
           <div className="rows">
             {bars.map((b) => (

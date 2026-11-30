@@ -365,7 +365,7 @@ function Detail({
                     {dest?.name}
                   </span>
                 </div>
-                <p className="fine">Você recebe aviso a cada mudança de etapa. O código de retirada aparece aqui quando o pacote chegar ao ponto.</p>
+                <p className="fine">Acompanhe cada etapa por aqui. O código de retirada aparece aqui quando o pacote chegar ao ponto.</p>
               </>
             )}
 
