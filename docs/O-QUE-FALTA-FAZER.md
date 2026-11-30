@@ -130,6 +130,15 @@ Detalhes e caixinhas de conferência em `PUBLICACAO-LAYOUT-NOVO.md`.
 - O detalhe do pedido mostra um mapa **ilustrativo** (desenho, com a legenda "Mapa ilustrativo"), como no protótipo. O botão "Como chegar" abre o Google Maps de verdade.
 - Se quiser: trocar pelo mapa real (o mesmo da Home e de Pontos T1).
 
+### 4.8 Número do pedido mais amigável 🟢 (opcional)
+- Hoje o número que o cliente e a equipe veem (por exemplo **#7A729E21**) é formado pelos 8 primeiros caracteres da identificação do pedido no banco. Ele é o mesmo no site, no admin, no extrato de crédito e em Precisa de ajuda?.
+- O protótipo usava um número inventado, sequencial e só com números (**T1-44051**), mais fácil de falar ao telefone ou no balcão.
+- **O que precisa, se quiser:**
+  1. migração nova: uma sequência no banco e a coluna do número em `orders`, preenchendo os pedidos antigos;
+  2. trocar a função `orderCode` (`src/components/site-v2/conta/order-card.tsx`) e os outros pontos que montam o número (admin, extrato de crédito, ocorrências, etiqueta);
+  3. a busca de pedido no admin aceitar os dois formatos, para os pedidos antigos.
+- Não é necessário para publicar.
+
 ---
 
 ## 5. Conteúdo e decisões
