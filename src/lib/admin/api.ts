@@ -1115,6 +1115,39 @@ export async function setSuggestionContacted(
   });
 }
 
+// --- Newsletter (0031) -----------------------------------------------------
+
+export interface AdminNewsletterSignup {
+  id: string;
+  email: string;
+  /** Inscrito estava logado (tem conta). */
+  hasAccount: boolean;
+  createdAt: string;
+}
+
+/** Inscritos do "Avise-me" do rodapé. `null` = banco ainda sem a 0031. */
+export async function fetchNewsletterSignups(): Promise<AdminNewsletterSignup[] | null> {
+  // A tabela entrou na 0031 e ainda não está nos tipos gerados: consulta sem tipo.
+  const client = createBrowserClient() as unknown as {
+    from: (t: string) => {
+      select: (c: string) => {
+        order: (c: string, o: { ascending: boolean }) => Promise<{ data: unknown[] | null; error: { code?: string; message: string } | null }>;
+      };
+    };
+  };
+  const { data, error } = await client.from("newsletter_signups").select("id, email, user_id, created_at").order("created_at", { ascending: false });
+  if (error) {
+    if (error.code === "42P01" || error.code === "PGRST205") return null;
+    throw friendlyAdminError(error as Parameters<typeof friendlyAdminError>[0]);
+  }
+  return ((data ?? []) as { id: string; email: string; user_id: string | null; created_at: string }[]).map((r) => ({
+    id: r.id,
+    email: r.email,
+    hasAccount: !!r.user_id,
+    createdAt: r.created_at,
+  }));
+}
+
 // --- Catálogo: lojas -------------------------------------------------------
 
 export interface AdminStore {

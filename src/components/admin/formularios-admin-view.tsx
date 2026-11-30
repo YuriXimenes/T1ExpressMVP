@@ -12,8 +12,10 @@ import {
   fetchLeads,
   setLeadContacted,
   fetchSuggestions,
+  fetchNewsletterSignups,
   setSuggestionContacted,
   type AdminLead,
+  type AdminNewsletterSignup,
   type AdminSuggestion,
 } from "@/lib/admin/api";
 import { cn } from "@/lib/utils";
@@ -243,6 +245,61 @@ function SuggestionsTab() {
   );
 }
 
+function NewsletterTab() {
+  const [rows, setRows] = useState<AdminNewsletterSignup[] | null | undefined>(undefined);
+  const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    fetchNewsletterSignups()
+      .then(setRows)
+      .catch((err) => setError(err instanceof AdminError ? err.message : "Não foi possível carregar."));
+  }, []);
+
+  if (error) return <p className="text-sm text-red-600">{error}</p>;
+  if (rows === undefined) return <p className="text-sm text-slate-500">Carregando...</p>;
+  if (rows === null)
+    return <p className="text-sm text-slate-500">A lista aparece depois que a migração 0031 for aplicada neste banco.</p>;
+
+  async function copyAll() {
+    await navigator.clipboard.writeText(rows!.map((r) => r.email).join("\n"));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }
+
+  return (
+    <div>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-slate-600">
+          {rows.length} {rows.length === 1 ? "inscrito" : "inscritos"} no &ldquo;Avise-me&rdquo; do rodapé do site.
+        </p>
+        {rows.length > 0 && (
+          <Button size="sm" variant="outline" onClick={() => void copyAll()}>
+            {copied ? "Copiados ✓" : "Copiar todos os e-mails"}
+          </Button>
+        )}
+      </div>
+      {rows.length === 0 ? (
+        <p className="text-sm text-slate-500">Nada por aqui.</p>
+      ) : (
+        <div className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+          {rows.map((r) => (
+            <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+              <a href={`mailto:${r.email}`} className="text-brand-700 text-sm font-medium underline">
+                {r.email}
+              </a>
+              <span className="text-xs text-slate-400">
+                {r.hasAccount ? "Tem conta · " : ""}
+                {new Date(r.createdAt).toLocaleString("pt-BR")}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function FormulariosAdminView() {
   return (
     <div>
@@ -251,12 +308,16 @@ export function FormulariosAdminView() {
         <TabsList>
           <TabsTrigger value="leads">Quero ser um Ponto T1</TabsTrigger>
           <TabsTrigger value="sugestoes">Sugerir loja</TabsTrigger>
+          <TabsTrigger value="newsletter">Newsletter</TabsTrigger>
         </TabsList>
         <TabsContent value="leads" className="pt-4">
           <LeadsTab />
         </TabsContent>
         <TabsContent value="sugestoes" className="pt-4">
           <SuggestionsTab />
+        </TabsContent>
+        <TabsContent value="newsletter" className="pt-4">
+          <NewsletterTab />
         </TabsContent>
       </Tabs>
     </div>
