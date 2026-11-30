@@ -480,7 +480,7 @@ export function AdicionarLojaHy({ orderId }: { orderId: string }) {
             <h1 className="display" id="pageTitle">
               Adicionar loja
             </h1>
-            <p id="heroSub">Comprou em mais uma loja? Inclua no mesmo pedido por {brl(FEE)} por loja.</p>
+            <p id="heroSub">Comprou em mais uma loja? Inclua no mesmo pedido {FEE > 0 ? `por ${brl(FEE)} por loja` : "sem custo adicional"}.</p>
             {o && canAdd && (
               <div className="cluster">
                 <ol className="stepper" id="stepper" aria-label="Etapas">

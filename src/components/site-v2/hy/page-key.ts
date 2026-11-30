@@ -73,4 +73,4 @@ export function hyPageForPath(pathname: string): HyPage | null {
 }
 
 /** Telas já portadas fielmente (usam a moldura .hy). As outras seguem na moldura anterior até a vez delas. */
-export const HY_READY: ReadonlySet<HyPage> = new Set<HyPage>(["simular", "montar", "resumo", "pagamento", "confirmado", "entrar", "criar-conta", "esqueci-senha", "redefinir-senha", "conta", "pedido", "retirada", "ajuda", "adicionar-loja"]);
+export const HY_READY: ReadonlySet<HyPage> = new Set<HyPage>(["simular", "montar", "resumo", "pagamento", "confirmado", "entrar", "criar-conta", "esqueci-senha", "redefinir-senha", "conta", "pedido", "retirada", "ajuda", "adicionar-loja", "pesquisa"]);
