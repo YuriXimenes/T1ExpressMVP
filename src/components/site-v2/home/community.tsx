@@ -1,11 +1,9 @@
 import Image from "next/image";
 import { Quote } from "lucide-react";
-import { cn as cx } from "@/lib/utils";
 import { brlShort } from "@/lib/site-v2/home-data";
 import { HOME_TESTIMONIALS } from "@/lib/site-v2/testimonials";
 import type { StoreLogo } from "@/lib/types/store-logo";
-import { PillLink } from "@/components/site-v2/pill";
-import s from "./home.module.css";
+import Link from "next/link";
 
 const WALL_SIZE = 11; // 11 logos + o "+" fecham a grade de 4 colunas
 
@@ -32,24 +30,24 @@ export function HomeCommunity({
   const wall = logos.slice(0, WALL_SIZE);
 
   return (
-    <section className={cx(s.sec, s.container)} aria-labelledby="commTitle">
-      <div className={s["sec-head"]}>
+    <section className="sec container" aria-labelledby="commTitle">
+      <div className="sec-head">
         <div>
-          <span className={s.eyebrow}>Comunidade</span>
-          <h2 className={s.display} id="commTitle">
+          <span className="eyebrow">Comunidade</span>
+          <h2 className="display" id="commTitle">
             Quem já usa
           </h2>
         </div>
-        <PillLink href="/pontos" variant="ghost" size="sm">
+        <Link className="pill pill-ghost pill-sm" href="/pontos-t1">
           Ver lojas parceiras
-        </PillLink>
+        </Link>
       </div>
 
-      <div className={s.comm}>
-        <div className={s["comm-vis"]}>
-          <div className={s.wall} aria-hidden="true">
+      <div className="comm">
+        <div className="comm-vis">
+          <div className="wall" aria-hidden="true">
             {wall.map((logo) => (
-              <div key={logo.name} className={cx((logo.onDark || logo.textOnly) && s.dk)}>
+              <div key={logo.name} className={(logo.onDark || logo.textOnly) ? "dk" : undefined}>
                 {logo.textOnly ? (
                   <span>{logo.name}</span>
                 ) : (
@@ -57,10 +55,10 @@ export function HomeCommunity({
                 )}
               </div>
             ))}
-            <div className={s.ghost}>+</div>
+            <div className="ghost">+</div>
           </div>
-          <div className={s.shade} />
-          <div className={s.stats}>
+          <div className="shade" />
+          <div className="stats">
             <div>
               <b>{storeCount}</b>
               <span>{storeCount === 1 ? "loja parceira" : "lojas parceiras"}</span>
@@ -71,7 +69,7 @@ export function HomeCommunity({
             </div>
             <div>
               <b>
-                <small>A partir de</small>
+                <small>A PARTIR DE</small>
                 {brlShort(first)}
               </b>
               <span>+ {brlShort(extra)} por loja adicional</span>
@@ -79,16 +77,16 @@ export function HomeCommunity({
           </div>
         </div>
 
-        <ul className={s.quotes} aria-label="Depoimentos">
+        <ul className="quotes" aria-label="Depoimentos">
           {HOME_TESTIMONIALS.map((t) => (
             <li key={t.name}>
-              <figure className={s.quote}>
-                <blockquote className={s.q}>
+              <figure className="quote">
+                <blockquote className="q">
                   <Quote aria-hidden="true" />
                   <p>&ldquo;{t.text}&rdquo;</p>
                 </blockquote>
-                <figcaption className={s["q-who"]}>
-                  <span className={s.av} style={{ background: t.color }} aria-hidden="true">
+                <figcaption className="q-who">
+                  <span className="av" style={{ background: t.color }} aria-hidden="true">
                     {t.initials}
                   </span>
                   <div>

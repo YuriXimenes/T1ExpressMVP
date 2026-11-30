@@ -4,12 +4,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight, MapPin, PackageCheck, Search, SearchX, Store } from "lucide-react";
-import { cn as cx } from "@/lib/utils";
 import type { PickupPartner } from "@/lib/types/pickup-partner";
 import { summarizeHours } from "@/lib/site-v2/hours";
 import { brlShort } from "@/lib/site-v2/home-data";
-import { SuggestStoreDialog } from "@/components/site-v2/suggest-store-dialog";
-import s from "./pontos.module.css";
+import "../hy/pages/pontos.css";
 
 // Mesmo mapa da produção (Leaflet só no navegador).
 const RioLeafletMap = dynamic(() => import("@/components/shared/rio-leaflet-map").then((m) => m.RioLeafletMap), {
@@ -97,13 +95,13 @@ export function PontosV2({
   const counts = { todos: stores.length, retirada: stores.filter((st) => pickup.has(st.id)).length, coleta: stores.length };
 
   return (
-    <div className={s.root}>
-      <div className={s.frame}>
-        <section className={cx(s["page-hero"], s["page-hero--sm"])} aria-labelledby="pageTitle">
-          <div className={s.vig} />
-          <div className={s["page-hero-copy"]}>
-            <span className={s.eyebrow}>Pontos T1</span>
-            <h1 className={s.display} id="pageTitle">
+    <>
+      <div className="frame">
+        <section className="page-hero page-hero--sm" aria-labelledby="pageTitle">
+          <div className="vig" />
+          <div className="page-hero-copy">
+            <span className="eyebrow">Pontos T1</span>
+            <h1 className="display" id="pageTitle">
               Onde coletamos. Onde você retira.
             </h1>
             <p>
@@ -114,10 +112,10 @@ export function PontosV2({
         </section>
       </div>
 
-      <div className={cx(s.container, s.overlap)}>
-        <div className={s.pts}>
-          <div className={s["pts-main"]}>
-            <div className={cx(s.map, s["hy-map"])}>
+      <div className="container overlap">
+        <div className="pts">
+          <div className="pts-main">
+            <div className="map hy-map">
               <RioLeafletMap
                 partners={visible.filter((st) => st.coordinates)}
                 selectedId={sel}
@@ -128,7 +126,7 @@ export function PontosV2({
 
             <section
               ref={detailRef}
-              className={cx(s.card, s["card-2"], s["pts-detail"])}
+              className="card card-2 pts-detail"
               aria-live="polite"
               aria-labelledby="detailTitle"
               tabIndex={-1}
@@ -136,14 +134,14 @@ export function PontosV2({
               {!selected ? (
                 <>
                   <div>
-                    <span className={s.eyebrow}>Como ler o mapa</span>
-                    <h2 className={s["mt-8"]} id="detailTitle">
+                    <span className="eyebrow">Como ler o mapa</span>
+                    <h2 className="mt-8" id="detailTitle">
                       Escolha uma loja
                     </h2>
                   </div>
-                  <div className={s["pts-intro"]}>
-                    <div className={s.row}>
-                      <span className={s.mk} aria-hidden="true">
+                  <div className="pts-intro">
+                    <div className="row">
+                      <span className="mk" aria-hidden="true">
                         <PackageCheck />
                       </span>
                       <div>
@@ -151,8 +149,8 @@ export function PontosV2({
                         <p>Loja onde você busca seu pedido com o código de 6 dígitos. O ponto guarda por {guardDays} dias.</p>
                       </div>
                     </div>
-                    <div className={s.row}>
-                      <span className={s.mk} aria-hidden="true">
+                    <div className="row">
+                      <span className="mk" aria-hidden="true">
                         <Store />
                       </span>
                       <div>
@@ -161,36 +159,36 @@ export function PontosV2({
                       </div>
                     </div>
                   </div>
-                  <p className={cx(s.small, s.muted)}>
+                  <p className="small muted">
                     Toque numa loja da lista ou num pino do mapa para ver horário, bairro e simular o frete a partir dela.
                   </p>
                 </>
               ) : (
                 <>
-                  <div className={s.top}>
-                    <span className={cx(s.logo, s["logo--lg"], selected.onDark && s["logo--dark"])}>
+                  <div className="top">
+                    <span className={`logo logo--lg${selected.onDark ? " logo--dark" : ""}`}>
                       {/* eslint-disable-next-line @next/next/no-img-element -- logo do catálogo */}
                       <img src={selected.logo} alt="" />
                     </span>
                     <div style={{ minWidth: 0 }}>
-                      <div className={s.cluster} style={{ "--gap": "6px" } as React.CSSProperties}>
+                      <div className="cluster" style={{ "--gap": "6px" } as React.CSSProperties}>
                         {isPickup && (
-                          <span className={s.tag}>
+                          <span className="tag">
                             <MapPin aria-hidden="true" />
                             Ponto de retirada
                           </span>
                         )}
-                        <span className={cx(s.tag, s.alt)}>
+                        <span className="tag alt">
                           <Store aria-hidden="true" />
                           Loja de coleta
                         </span>
                       </div>
-                      <h2 className={s["mt-8"]} id="detailTitle">
+                      <h2 className="mt-8" id="detailTitle">
                         {selected.name}
                       </h2>
                     </div>
                   </div>
-                  <dl className={s.kv}>
+                  <dl className="kv">
                     <div>
                       <dt>Bairro</dt>
                       <dd>{selected.neighborhood || "—"}</dd>
@@ -214,52 +212,52 @@ export function PontosV2({
                   </dl>
                   <div>
                     {isPickup && (
-                      <p className={s["pts-role"]}>
+                      <p className="pts-role">
                         <b>Retire aqui:</b> quando o pedido estiver disponível, mostre o código de 6 dígitos no balcão. O
                         pacote fica guardado por {selected.guardDays ?? guardDays} dias.
                       </p>
                     )}
-                    <p className={s["pts-role"]}>
+                    <p className="pts-role">
                       <b>Compre aqui:</b> feche suas cartas com a loja e a T1 coleta para você: {brlShort(first)} se for a
                       1ª loja do pedido, + {brlShort(extra)} se for uma loja a mais.
                     </p>
                   </div>
-                  <div className={s.acts}>
+                  <div className="acts">
                     {isPickup && (
-                      <Link className={cx(s.pill, s["pill-blue"])} href={`/simular-frete?retirada=${selected.id}`}>
+                      <Link className="pill pill-blue" href={`/simular-frete?retirada=${selected.id}`}>
                         <MapPin aria-hidden="true" />
                         Retirar aqui
                       </Link>
                     )}
-                    <Link className={cx(s.pill, s["pill-ghost"])} href={`/simular-frete?coleta=${selected.id}`}>
+                    <Link className="pill pill-ghost" href={`/simular-frete?coleta=${selected.id}`}>
                       <Store aria-hidden="true" />
                       Comprei aqui
                     </Link>
                   </div>
-                  {isPickup && hours && <p className={s.fine}>Horário informado pela loja. Confirme antes de ir.</p>}
+                  {isPickup && hours && <p className="fine">Horário informado pela loja. Confirme antes de ir.</p>}
                 </>
               )}
             </section>
           </div>
 
-          <aside className={s["pts-side"]} aria-label="Lista de lojas parceiras">
-            <div className={cx(s.card, s["pts-filters"])} style={{ padding: "16px" }}>
-              <div className={s.seg} role="group" aria-label="Filtrar lojas">
+          <aside className="pts-side" aria-label="Lista de lojas parceiras">
+            <div className="card pts-filters" style={{ padding: "16px" }}>
+              <div className="seg" role="group" aria-label="Filtrar lojas">
                 {(["todos", "retirada", "coleta"] as Filter[]).map((f) => (
                   <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
                     {f === "todos" ? "Todos" : f === "retirada" ? "Retirada" : "Coleta"}{" "}
-                    <span className={s.count}>{counts[f]}</span>
+                    <span className="count">{counts[f]}</span>
                   </button>
                 ))}
               </div>
-              <div className={s.field}>
-                <label className={s.sr} htmlFor="q">
+              <div className="field">
+                <label className="sr" htmlFor="q">
                   Buscar por nome ou bairro
                 </label>
-                <div className={s["input-icon"]}>
+                <div className="input-icon">
                   <Search aria-hidden="true" />
                   <input
-                    className={s.input}
+                    className="input"
                     id="q"
                     type="search"
                     placeholder="Buscar por nome ou bairro"
@@ -269,65 +267,61 @@ export function PontosV2({
                   />
                 </div>
               </div>
-              <p className={s["pts-count"]} aria-live="polite">
+              <p className="pts-count" aria-live="polite">
                 {countText}
               </p>
             </div>
-            <ul className={s["pts-list"]}>
+            <ul className="pts-list">
               {visible.length ? (
                 visible.map((st) => (
                   <li key={st.id}>
                     <button
                       type="button"
-                      className={s["pts-item"]}
+                      className="pts-item"
                       aria-pressed={sel === st.id}
                       onClick={() => select(st.id, true)}
                     >
-                      <span className={cx(s.logo, st.onDark && s["logo--dark"])}>
+                      <span className={`logo${st.onDark ? " logo--dark" : ""}`}>
                         {/* eslint-disable-next-line @next/next/no-img-element -- logo do catálogo */}
                         <img src={st.logo} alt="" loading="lazy" />
                       </span>
-                      <span className={s.meta}>
+                      <span className="meta">
                         <b>{st.name}</b>
-                        <span className={s.sub}>{place(st)}</span>
+                        <span className="sub">{place(st)}</span>
                       </span>
                       {pickup.has(st.id) ? (
-                        <span className={s.tag}>
+                        <span className="tag">
                           <MapPin aria-hidden="true" />
                           Retirada
                         </span>
                       ) : (
-                        <span className={cx(s.tag, s.alt)}>Coleta</span>
+                        <span className="tag alt">Coleta</span>
                       )}
                     </button>
                   </li>
                 ))
               ) : (
-                <li className={s.empty}>
-                  <span className={s.ibox}>
+                <li className="empty">
+                  <span className="ibox">
                     <SearchX aria-hidden="true" />
                   </span>
                   <h3>Nenhuma loja</h3>
                   <p>Nada encontrado para “{q.trim()}”. Tente outro nome ou bairro.</p>
-                  <div className={s.cluster}>
-                    <button type="button" className={cx(s.pill, s["pill-ghost"], s["pill-sm"])} onClick={() => setQ("")}>
+                  <div className="cluster">
+                    <button type="button" className="pill pill-ghost pill-sm" onClick={() => setQ("")}>
                       Limpar busca
                     </button>
                   </div>
                 </li>
               )}
             </ul>
-            <p className={s.fine}>
+            <p className="fine">
               Não achou sua loja?{" "}
-              <SuggestStoreDialog
-                trigger={
-                  <button type="button" className={s.link}>
-                    Indique uma loja
-                  </button>
-                }
-              />{" "}
+              <a className="link" href="#indicar" data-indicar="">
+                Indique uma loja
+              </a>{" "}
               · É lojista?{" "}
-              <Link className={s.link} href="/para-lojas">
+              <Link className="link" href="/para-lojas">
                 Seja parceiro
               </Link>
             </p>
@@ -335,24 +329,24 @@ export function PontosV2({
         </div>
       </div>
 
-      <div className={cx(s.container, s["pb-sec"])}>
-        <section className={s["pb-cta"]} aria-labelledby="ctaTitle">
-          <span className={s.eyebrow}>Já escolheu?</span>
+      <div className="container pb-sec">
+        <section className="pb-cta" aria-labelledby="ctaTitle">
+          <span className="eyebrow">Já escolheu?</span>
           <h2 id="ctaTitle">Compre perto. Retire mais perto ainda.</h2>
           <p>
             Marque as lojas onde você comprou e o ponto de retirada. {brlShort(first)} pela 1ª loja + {brlShort(extra)} por
             loja a mais, com coleta e entrega às segundas, quartas e sextas.
           </p>
-          <div className={s.cluster}>
-            <Link className={cx(s.pill, s["pill-white"], s["pill-lg"])} href="/simular-frete">
+          <div className="cluster">
+            <Link className="pill pill-white pill-lg" href="/simular-frete">
               Simular frete <ArrowRight aria-hidden="true" />
             </Link>
-            <Link className={cx(s.pill, s["pill-ghost"], s["pill-lg"])} href="/#como-funciona">
+            <Link className="pill pill-ghost pill-lg" href="/#como-funciona">
               Como funciona
             </Link>
           </div>
         </section>
       </div>
-    </div>
+    </>
   );
 }

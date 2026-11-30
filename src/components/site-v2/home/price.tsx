@@ -1,8 +1,6 @@
 import { ArrowRight, Store } from "lucide-react";
-import { cn as cx } from "@/lib/utils";
-import { PillLink } from "@/components/site-v2/pill";
+import Link from "next/link";
 import { brl, brlShort, type PriceExample } from "@/lib/site-v2/home-data";
-import s from "./home.module.css";
 
 /**
  * Faixa de preço. Valores da aba Preços do admin e de uma rota REAL do comparador
@@ -36,11 +34,11 @@ export function HomePrice({
   );
 
   return (
-    <section className={s["price-band"]} aria-labelledby="precoTitle">
-      <div className={cx(s.container, s.price)}>
+    <section className="price-band" aria-labelledby="precoTitle">
+      <div className="container price">
         <div>
-          <span className={s.eyebrow}>Mesma rota, outro preço</span>
-          <h2 className={s.display} id="precoTitle">
+          <span className="eyebrow">Mesma rota, outro preço</span>
+          <h2 className="display" id="precoTitle">
             {title}
           </h2>
           <p>
@@ -48,27 +46,27 @@ export function HomePrice({
             {brlShort(insuranceBRL)} de seguro incluso e retirada num ponto perto de você.
             {example && " Compare ao lado com Correios, Uber e Loggi."}
           </p>
-          <PillLink href="/simular-frete" className="mt-[26px]">
+          <Link className="pill pill-blue" href="/simular-frete">
             Simular frete <ArrowRight aria-hidden="true" />
-          </PillLink>
+          </Link>
         </div>
         {example && (
           <div>
-            <span className={s.ex}>
+            <span className="ex">
               <Store aria-hidden="true" />
               Exemplo: pedido com 2 lojas de coleta
             </span>
-            <ul className={s.bars}>
+            <div className="bars">
               {example.bars.map((b) => (
-                <li key={b.id} className={cx(s["bar-row"], b.id === "t1" && s.t1)}>
-                  <div className={s.n}>
+                <div key={b.id} className={`bar-row${b.id === "t1" ? " t1" : ""}`}>
+                  <div className="n">
                     {b.name}
                     <small>{b.eta}</small>
                   </div>
-                  <div className={s.track} aria-hidden="true">
-                    <div className={s.fill} style={{ width: `${b.widthPct}%` }} />
+                  <div className="track" aria-hidden="true">
+                    <div className="fill" style={{ width: `${b.widthPct}%` }} />
                   </div>
-                  <div className={s.v}>
+                  <div className="v">
                     {brl(b.totalBRL)}
                     {b.id === "t1" && (
                       <small>
@@ -76,10 +74,10 @@ export function HomePrice({
                       </small>
                     )}
                   </div>
-                </li>
+                </div>
               ))}
-            </ul>
-            <p className={s.fine} style={{ marginTop: "14px" }}>
+            </div>
+            <p className="fine" style={{ marginTop: "14px" }}>
               Valores de uma rota cadastrada: {example.originNames.join(" e ")} → {example.destinationName}. Correios,
               Uber e Loggi são estimativas de mercado.
             </p>

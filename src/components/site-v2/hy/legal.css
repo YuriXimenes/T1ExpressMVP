@@ -1,0 +1,19 @@
+/* Páginas legais (Privacidade, Termos) no layout .hy: o protótipo não tem essa tela, então usa os
+   componentes dele (herói baixo, cartões, índice fixo) com este complemento escrito à mão. */
+.hy[data-page="legal"] .legal-grid{display:grid;gap:16px;align-items:start}
+@media (min-width:960px){.hy[data-page="legal"] .legal-grid{grid-template-columns:260px minmax(0,1fr);gap:20px}}
+.hy[data-page="legal"] .legal-nav ol{display:grid;gap:2px;margin-top:10px;list-style:none;padding:0}
+.hy[data-page="legal"] .legal-nav a{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px;color:var(--muted)}
+.hy[data-page="legal"] .legal-nav a:hover{color:var(--brand)}
+.hy[data-page="legal"] .legal-nav a span{width:20px;flex:none;font-size:12px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.hy[data-page="legal"] .legal-sec{scroll-margin-top:calc(var(--header-h) + 16px);padding-top:24px;border-top:1px solid var(--line)}
+.hy[data-page="legal"] .legal-sec:first-of-type{border-top:0;padding-top:8px}
+.hy[data-page="legal"] .legal-sec + .legal-sec{margin-top:24px}
+.hy[data-page="legal"] .legal-sec h2 span{color:var(--brand);margin-right:8px}
+.hy[data-page="legal"] .legal-body{display:grid;gap:12px;margin-top:12px;font-size:15px;line-height:1.6;color:var(--muted)}
+.hy[data-page="legal"] .legal-body b{color:var(--ink)}
+.hy[data-page="legal"] .legal-body a{font-weight:600;color:var(--brand)}
+.hy[data-page="legal"] .legal-body a:hover{text-decoration:underline}
+.hy[data-page="legal"] .legal-body ul{display:grid;gap:6px;list-style:disc;padding-left:20px}
+.hy[data-page="legal"] .legal-body li{padding-left:4px}
+@media (max-width:959px){.hy[data-page="legal"] .legal-nav{position:static}}

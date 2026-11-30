@@ -1,5 +1,6 @@
 /* GERADO por ux-projeto/_ferramentas/port-hy/build_hy_css.py a partir do protótipo híbrido. Não editar à mão. */
 .hy .container{max-width:none}
+.hy .ring{box-shadow:none}
 .hy{color-scheme:light;
   
   --bg:#F6F8FC; --bg-2:#EEF3FA; --navy:#0B1E45; --navy-2:#13306B;

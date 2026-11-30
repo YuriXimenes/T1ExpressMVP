@@ -1,11 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BadgeDollarSign, Info } from "lucide-react";
-import { cn as cx } from "@/lib/utils";
 import { BASE_INSURANCE_COVERAGE_BRL, computeInsuranceInfo } from "@/lib/insurance";
 import { brl, brlShort } from "@/lib/site-v2/home-data";
-import s from "./seguranca.module.css";
 
 const EXAMPLES = [90, 350, 780, 2000];
 
@@ -29,16 +27,16 @@ export function InsuranceCalc({ per100 }: { per100: number }) {
       : `Arredondamos ${brl(v)} para ${brl(r.coverageNeededBRL)}. São ${(r.coverageNeededBRL - base) / 100} × ${brl(per100)} acima dos ${brlShort(base)} inclusos.`;
 
   return (
-    <div className={cx(s.card, s["card-glow"])}>
-      <span className={s.eyebrow}>Simule</span>
-      <h3 className={cx(s["card-title"], s["mt-8"])}>Quanto custa a sua cobertura</h3>
-      <div className={cx(s.stack, s["mt-16"])} style={{ "--gap": "12px" } as React.CSSProperties}>
-        <div className={s.field}>
+    <div className="card card-glow">
+      <span className="eyebrow">Simule</span>
+      <h3 className="card-title mt-8">Quanto custa a sua cobertura</h3>
+      <div className="stack mt-16" style={{ "--gap": "12px" } as React.CSSProperties}>
+        <div className="field">
           <label htmlFor="insVal">Valor total das cartas (R$)</label>
-          <div className={s["input-icon"]}>
+          <div className="input-icon">
             <BadgeDollarSign aria-hidden="true" />
             <input
-              className={s.input}
+              className="input"
               id="insVal"
               inputMode="decimal"
               autoComplete="off"
@@ -48,12 +46,12 @@ export function InsuranceCalc({ per100 }: { per100: number }) {
             />
           </div>
         </div>
-        <div className={s.cluster} style={{ "--gap": "6px" } as React.CSSProperties}>
+        <div className="cluster" style={{ "--gap": "6px" } as React.CSSProperties}>
           {EXAMPLES.map((ex) => (
             <button
               key={ex}
               type="button"
-              className={s.chip}
+              className="chip"
               aria-pressed={v === ex}
               onClick={() => setRaw(String(ex))}
             >
@@ -61,7 +59,7 @@ export function InsuranceCalc({ per100 }: { per100: number }) {
             </button>
           ))}
         </div>
-        <div className={s["pb-ins-out"]} aria-live="polite">
+        <div className="pb-ins-out" aria-live="polite">
           <div>
             <small>Valor declarado</small>
             <b>{brl(v)}</b>
@@ -70,19 +68,32 @@ export function InsuranceCalc({ per100 }: { per100: number }) {
             <small>Cobertura</small>
             <b>{brl(r.coverageNeededBRL)}</b>
           </div>
-          <div className={s.hl}>
+          <div className="hl">
             <small>Custo extra</small>
             <b>{r.extraCostBRL > 0 ? `+ ${brl(r.extraCostBRL)}` : "R$ 0,00"}</b>
           </div>
         </div>
-        <p className={cx(s.small, s.muted)} id="insMsg">
+        <p className="small muted" id="insMsg">
           {msg}
         </p>
-        <div className={s.alert}>
+        <div className="alert">
           <Info aria-hidden="true" />
           <p>Declare o valor real. Em caso de dano ou extravio, a indenização considera a cobertura contratada e o valor declarado.</p>
         </div>
       </div>
     </div>
   );
+}
+
+/** "Guardado até Dom, 06/12 (7 dias)" no celular de exemplo, com a data de hoje + a guarda (como no protótipo). */
+export function HoldUntil({ days }: { days: number }) {
+  const [label, setLabel] = useState(`Guardado por ${days} dias no ponto`);
+  useEffect(() => {
+    const d = new Date(Date.now() + days * 86400000);
+    const wd = d.toLocaleDateString("pt-BR", { weekday: "short", timeZone: "America/Sao_Paulo" }).replace(".", "");
+    const dm = d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- a data depende do relógio do navegador (evita divergência com o HTML do servidor)
+    setLabel(`Guardado até ${wd.charAt(0).toUpperCase()}${wd.slice(1)}, ${dm} (${days} dias)`);
+  }, [days]);
+  return <small>{label}</small>;
 }

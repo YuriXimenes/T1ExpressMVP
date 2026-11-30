@@ -1,18 +1,15 @@
 import { ArrowRight, Megaphone, Store } from "lucide-react";
-import { cn as cx } from "@/lib/utils";
 import { BASE_INSURANCE_COVERAGE_BRL } from "@/lib/insurance";
 import type { Catalog } from "@/lib/catalog/types";
 import { homePriceExample, threeStoreFormula, typicalGuardDays } from "@/lib/site-v2/home-data";
-import { LogoMarquee } from "@/components/shared/logo-marquee";
-import { NetworkMapList } from "@/components/shared/network-map-list";
-import { PillButton, PillLink } from "@/components/site-v2/pill";
-import { SuggestStoreDialog } from "@/components/site-v2/suggest-store-dialog";
+import Link from "next/link";
 import { HomeHero } from "./hero";
 import { HomeComo } from "./como";
 import { HomePrice } from "./price";
 import { HomeFinal } from "./final";
 import { HomeCommunity } from "./community";
-import s from "./home.module.css";
+import { HomeNetwork } from "./net";
+import "../hy/pages/home.css";
 
 /**
  * Home do layout novo (área "home" da chave SITE_V2_AREAS).
@@ -25,34 +22,45 @@ export function HomeV2({ catalog }: { catalog: Catalog }) {
   const example = homePriceExample(catalog);
 
   return (
-    <div className={s.root}>
+    <>
       <HomeHero storeCount={catalog.coletaPartners.length} insuranceBRL={BASE_INSURANCE_COVERAGE_BRL} />
 
-      <section className={s["hy-logos"]} aria-labelledby="logosTitle">
-        <p className={s["hy-logos-title"]} id="logosTitle">
-          <span className={s.eyebrow}>Lojas parceiras</span>
-          Já realizamos coletas nestas lojas parceiras
-        </p>
-        <div className="mt-8">
-          <LogoMarquee logos={catalog.storeLogos} />
+      <section className="hy-logos" aria-labelledby="logosTitle">
+        <div className="container">
+          <p className="hy-logos-title" id="logosTitle">
+            <span className="eyebrow">Lojas parceiras</span>
+            Já realizamos coletas nestas lojas parceiras
+          </p>
+        </div>
+        <div className="hy-marquee" role="group" aria-label="Lojas parceiras">
+          <div className="hy-marquee-track" id="logoTrack">
+            {[false, true].flatMap((dup) =>
+              catalog.storeLogos.map((logo) => (
+                <div className={`hy-logo${logo.onDark || logo.textOnly ? " dk" : ""}`} aria-hidden={dup || undefined} key={`${dup}-${logo.name}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- logo da loja, como no protótipo */}
+                  <img src={logo.src} alt={dup ? "" : logo.name} loading="lazy" draggable={false} />
+                </div>
+              )),
+            )}
+          </div>
         </div>
       </section>
 
       <HomeComo formula={formula} guardDays={typicalGuardDays(catalog)} />
 
-      <section className={cx(s.sec, s.container)} id="pontos" aria-labelledby="redeTitle">
-        <div className={s.hyHead}>
-          <span className={s.eyebrow}>Pontos de retirada</span>
-          <h2 className={s.display} id="redeTitle">
-            Retire no ponto mais perto de você
-          </h2>
-          <p>
-            Lojas parceiras onde você busca seus pedidos com o código de 6 dígitos. Escolha a mais perto de casa ou do
-            trabalho; clique numa loja para vê-la no mapa.
-          </p>
-        </div>
-        <div className={s.hyNet}>
-          <NetworkMapList partners={catalog.pickupPartners} badgeLabel="Ponto de retirada" />
+      <section className="sec hy-rede" id="rede" aria-labelledby="redeTitle">
+        <div className="container">
+          <div className="hy-head">
+            <span className="eyebrow">Pontos de retirada</span>
+            <h2 className="display" id="redeTitle">
+              Retire no ponto mais perto de você
+            </h2>
+            <p>
+              Lojas parceiras onde você busca seus pedidos com o código de 6 dígitos. Escolha a mais perto de casa ou do
+              trabalho; clique numa loja para vê-la no mapa.
+            </p>
+          </div>
+          <HomeNetwork partners={catalog.pickupPartners} />
         </div>
       </section>
 
@@ -65,10 +73,10 @@ export function HomeV2({ catalog }: { catalog: Catalog }) {
         first={formula.first}
         extra={formula.extra}
       >
-        <div className={s.ctas} id="indicar" role="group" aria-label="Parcerias">
-          <div className={cx(s["cta-card"], s.primary)}>
-            <div className={s["cta-lead"]}>
-              <span className={s.ic}>
+        <div className="ctas">
+          <div className="cta-card primary">
+            <div className="cta-lead">
+              <span className="ic">
                 <Store aria-hidden="true" />
               </span>
               <div>
@@ -76,13 +84,13 @@ export function HomeV2({ catalog }: { catalog: Catalog }) {
                 <p>Vire ponto de coleta e retirada e venda para colecionadores de toda a cidade.</p>
               </div>
             </div>
-            <PillLink href="/para-lojas" variant="white">
+            <Link className="pill" href="/para-lojas">
               Quero ser parceira <ArrowRight aria-hidden="true" />
-            </PillLink>
+            </Link>
           </div>
-          <div className={cx(s["cta-card"], s.secondary)}>
-            <div className={s["cta-lead"]}>
-              <span className={s.ic}>
+          <div className="cta-card secondary">
+            <div className="cta-lead">
+              <span className="ic">
                 <Megaphone aria-hidden="true" />
               </span>
               <div>
@@ -90,19 +98,14 @@ export function HomeV2({ catalog }: { catalog: Catalog }) {
                 <p>Sua loja favorita ainda não está na T1? Indique e a gente faz o convite.</p>
               </div>
             </div>
-            <SuggestStoreDialog
-              openOnHash
-              trigger={
-                <PillButton variant="line">
-                  Indicar loja <ArrowRight aria-hidden="true" />
-                </PillButton>
-              }
-            />
+            <a className="pill pill-line" href="#indicar" data-indicar="">
+              Indicar loja <ArrowRight aria-hidden="true" />
+            </a>
           </div>
         </div>
       </HomeCommunity>
 
       <HomeFinal />
-    </div>
+    </>
   );
 }

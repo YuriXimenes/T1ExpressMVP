@@ -88,7 +88,7 @@ export default async function SegurancaPage() {
   // Layout novo só quando a área "seguranca" está ligada em SITE_V2_AREAS.
   if (isSiteV2Enabled("seguranca")) {
     const catalog = await getCatalog();
-    return <SegurancaV2 pricing={catalog.pricing} guardDays={typicalGuardDays(catalog)} />;
+    return <SegurancaV2 pricing={catalog.pricing} guardDays={typicalGuardDays(catalog)} legal={isSiteV2Enabled("legal")} />;
   }
   return <SegurancaAtual />;
 }
